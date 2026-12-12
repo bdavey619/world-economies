@@ -17,12 +17,6 @@ Germany,2022,6.9
 Germany,2023,5.9
 Germany,2024,2.3
 Germany,2025,2.2
-United Kingdom,2020,1.0
-United Kingdom,2021,2.5
-United Kingdom,2022,7.9
-United Kingdom,2023,6.8
-United Kingdom,2024,3.3
-United Kingdom,2025,3.9
 India,2020,6.6
 India,2021,5.1
 India,2022,6.7
@@ -35,12 +29,6 @@ Japan,2022,2.5
 Japan,2023,3.3
 Japan,2024,2.7
 Japan,2025,3.2
-South Korea,2020,0.5
-South Korea,2021,2.5
-South Korea,2022,5.1
-South Korea,2023,3.6
-South Korea,2024,2.3
-South Korea,2025,2.1
 Mexico,2020,3.4
 Mexico,2021,5.7
 Mexico,2022,7.9
@@ -59,6 +47,18 @@ Saudi Arabia,2022,2.5
 Saudi Arabia,2023,2.5
 Saudi Arabia,2024,1.5
 Saudi Arabia,2025,2.0
+South Korea,2020,0.5
+South Korea,2021,2.5
+South Korea,2022,5.1
+South Korea,2023,3.6
+South Korea,2024,2.3
+South Korea,2025,2.1
+United Kingdom,2020,1.0
+United Kingdom,2021,2.5
+United Kingdom,2022,7.9
+United Kingdom,2023,6.8
+United Kingdom,2024,3.3
+United Kingdom,2025,3.9
 United States,2020,1.2
 United States,2021,4.7
 United States,2022,8.0
