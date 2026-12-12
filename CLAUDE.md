@@ -9,7 +9,7 @@ A living report on 12 economies, published from `site/` to https://bdavey.co/wor
 - **Don't change the columns of an existing CSV**; the monthly refresh and the pages depend on them. New data goes in a new file, listed in that page's `window.DASH_SOURCES`.
 - **Plain words for a general reader.** Short sentences, no jargon, sentence case. Say what a number means ("so any trade war reaches it"), not just what it is. Name the year of every figure in a caption.
 - **Stay neutral.** Describe policies and their likely effects on each economy; don't argue for or against them.
-- **Before opening a pull request**, run `python scripts/check.py` and `python scripts/render_check.py` (it needs Playwright; if the d3 CDN is blocked, install d3 with `npm install d3@7` and it will use the local copy). Both must pass.
+- **Before opening a pull request**, run `python scripts/check.py` and `python scripts/render_check.py` (it needs Playwright; d3 is stored in `site/assets/d3.min.js`, so it works offline). Both must pass.
 
 The 12 economies and their types are in `site/assets/lens.js` and `site/data/personalities.csv`.
 
