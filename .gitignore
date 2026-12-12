@@ -3,3 +3,5 @@ refresh-summary.md
 check-report.md
 pr-body.md
 .DS_Store
+render-check/
+node_modules/
