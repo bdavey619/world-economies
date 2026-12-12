@@ -1,0 +1,31 @@
+:root{
+  --font-anthropic-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --color-bg:#FAF9F5; --color-panel:#FFFFFF; --color-fg:#1F1E1D; --color-fg-muted:#5E5D59;
+  --color-border-line:rgba(31,30,29,0.12); --color-ok:#2F7D4F; --color-bad:#C2412D;
+  --cds-text-secondary:#5E5D59; --cds-chart-muted:#B4B2A9; --cds-chart-grid:rgba(31,30,29,0.08);
+  --cds-chart-axis:rgba(31,30,29,0.35); --cds-chart-status-critical:#D9573F; --cds-chart-status-ok:#3CA951;
+  --cds-surface-popover:#FFFFFF; --cds-border:rgba(31,30,29,0.15); --cds-shadow-popover:0 4px 14px rgba(0,0,0,0.10);
+  --cds-font-size-title:34px; --cds-font-size-heading:21px; --cds-font-size-body:16px; --cds-font-size-caption:13px;
+  --cds-font-weight-medium:600; --cds-gap-sm:8px; --cds-gap-md:12px; --cds-gap-lg:20px; --cds-pad-lg:16px; --cds-radius:10px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --color-bg:#1F1E1D; --color-panel:#2A2927; --color-fg:#F0EEE6; --color-fg-muted:#B4B2A9;
+    --color-border-line:rgba(240,238,230,0.14); --color-ok:#6CC08B; --color-bad:#F0866F;
+    --cds-text-secondary:#B4B2A9; --cds-chart-muted:#6E6C66; --cds-chart-grid:rgba(240,238,230,0.10);
+    --cds-chart-axis:rgba(240,238,230,0.40); --cds-chart-status-critical:#E7735B;
+    --cds-surface-popover:#34332F; --cds-border:rgba(240,238,230,0.18); --cds-shadow-popover:0 4px 14px rgba(0,0,0,0.4);
+  }
+}
+html{background:var(--color-bg)}
+body{margin:0;padding:28px 20px 48px;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:16px;-webkit-text-size-adjust:100%}
+@media (max-width:520px){body{padding:20px 14px 40px}:root{--cds-font-size-title:28px}}
+a{color:inherit}
+.dash-select{font:inherit;font-size:14px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 28px 6px 10px}
+.dash-skeleton{animation:dash-pulse 1.4s ease-in-out infinite}
+@keyframes dash-pulse{0%,100%{opacity:1}50%{opacity:0.45}}
+@media (prefers-reduced-motion:reduce){.dash-skeleton{animation:none}}
+.site-footer{max-width:900px;margin:56px auto 0;padding-top:14px;border-top:1px solid var(--color-border-line);font-size:13px;color:var(--color-fg-muted);line-height:1.6}
+.site-footer a{color:var(--color-fg)}

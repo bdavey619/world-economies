@@ -1,0 +1,61 @@
+country,rank,partner,value_b,share_pct
+United States,1,Canada,352.76,17.48
+United States,2,Mexico,323.23,16.01
+United States,3,China,147.81,7.32
+United States,4,Netherlands,82.19,4.07
+United States,5,Germany,76.47,3.79
+China,1,United States,501.22,14.83
+China,2,Hong Kong,274.52,8.12
+China,3,Japan,157.50,4.66
+China,4,South Korea,148.98,4.41
+China,5,Vietnam,137.61,4.07
+Germany,1,United States,173.07,10.03
+Germany,2,France,130.33,7.55
+Germany,3,Netherlands,121.18,7.02
+Germany,4,China,106.87,6.19
+Germany,5,Poland,98.52,5.71
+Japan,1,United States,145.13,20.21
+Japan,2,China,126.44,17.61
+Japan,3,South Korea,46.80,6.52
+Japan,4,Other Asia (mainly Taiwan),42.82,5.96
+Japan,5,Hong Kong,32.59,4.54
+India,1,United States,75.81,17.57
+India,2,United Arab Emirates,33.02,7.65
+India,3,Netherlands,23.11,5.36
+India,4,China,16.25,3.77
+India,5,United Kingdom,12.48,2.89
+Mexico,1,United States,474.70,79.95
+Mexico,2,Not specified,23.29,3.92
+Mexico,3,Canada,17.90,3.01
+Mexico,4,China,9.21,1.55
+Mexico,5,Germany,8.85,1.49
+Brazil,1,China,104.33,30.71
+Brazil,2,United States,37.45,11.03
+Brazil,3,Argentina,16.71,4.92
+Brazil,4,Netherlands,12.15,3.58
+Brazil,5,Mexico,8.57,2.52
+United Kingdom,1,United States,71.91,13.80
+United Kingdom,2,Germany,39.59,7.60
+United Kingdom,3,Netherlands,36.87,7.07
+United Kingdom,4,Switzerland,35.63,6.84
+United Kingdom,5,China,34.29,6.58
+South Korea,1,China,124.66,19.73
+South Korea,2,United States,116.29,18.41
+South Korea,3,Vietnam,53.47,8.46
+South Korea,4,Japan,29.00,4.59
+South Korea,5,Hong Kong,25.19,3.99
+Vietnam,1,United States,97.07,27.49
+Vietnam,2,China,60.57,17.16
+Vietnam,3,South Korea,23.45,6.64
+Vietnam,4,Japan,23.31,6.60
+Vietnam,5,Netherlands,10.24,2.90
+Saudi Arabia,1,Not specified,247.39,77.30
+Saudi Arabia,2,United Arab Emirates,13.76,4.30
+Saudi Arabia,3,China,7.61,2.38
+Saudi Arabia,4,India,6.22,1.94
+Saudi Arabia,5,Turkey,3.07,0.96
+Nigeria,1,Netherlands,8.18,12.56
+Nigeria,2,Spain,6.13,9.42
+Nigeria,3,India,5.45,8.36
+Nigeria,4,United States,4.86,7.46
+Nigeria,5,Indonesia,4.26,6.54

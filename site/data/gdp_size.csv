@@ -1,0 +1,53 @@
+country,year,gdp_b
+United States,1990,5963
+United States,2000,10251
+United States,2010,15049
+United States,2024,29298
+China,1990,362
+China,2000,1224
+China,2010,6193
+China,2024,18730
+Germany,1990,1778
+Germany,2000,1967
+Germany,2010,3467
+Germany,2024,4686
+Japan,1990,3253
+Japan,2000,5042
+Japan,2010,5812
+Japan,2024,4190
+India,1990,321
+India,2000,468
+India,2010,1676
+India,2024,3761
+Mexico,1990,261
+Mexico,2000,742
+Mexico,2010,1105
+Mexico,2024,1830
+Brazil,1990,385
+Brazil,2000,655
+Brazil,2010,2209
+Brazil,2024,2186
+United Kingdom,1990,1093
+United Kingdom,2000,1672
+United Kingdom,2010,2497
+United Kingdom,2024,3696
+South Korea,1990,292
+South Korea,2000,597
+South Korea,2010,1193
+South Korea,2024,1875
+Vietnam,1990,6
+Vietnam,2000,31
+Vietnam,2010,147
+Vietnam,2024,476
+Saudi Arabia,1990,118
+Saudi Arabia,2000,190
+Saudi Arabia,2010,528
+Saudi Arabia,2024,1254
+Nigeria,1990,54
+Nigeria,2000,69
+Nigeria,2010,367
+Nigeria,2024,252
+World,1990,22991
+World,2000,33966
+World,2010,66894
+World,2024,111669

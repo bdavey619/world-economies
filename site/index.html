@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>World Economies</title>
+<meta name='description' content="How 12 of the biggest economies make a living, who they depend on, and what could knock them over.">
+<link rel='stylesheet' href='assets/site.css'>
+<script src='https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'></script>
+<script>window.DASH_SOURCES={'types':'data/types.csv','personalities':'data/personalities.csv','vitals':'data/vitals.csv','gdp_mix':'data/gdp_mix.csv','gdp_size':'data/gdp_size.csv','partners':'data/partners.csv','products':'data/products.csv','trade':'data/trade.csv','world_sectors':'data/world_sectors.csv','tariff_2026':'data/tariff_2026.csv','growth':'data/growth.csv','inflation':'data/inflation.csv','changelog':'data/changelog.csv'};</script>
+<script src='assets/dash.js'></script>
+</head>
+<body>
+<style>
+.tw{max-width:900px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.tw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.tw-lede{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);line-height:1.6}
+.tw b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tw-k,.tw-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tw-sec{margin:40px 0 0}
+.tw-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
+.tw-sec h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:20px 0 8px}
+.tw-sec p{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);line-height:1.6}
+.tw-cap{margin-top:6px;line-height:1.5}
+.tw-uses{margin:0;padding-left:20px;color:var(--color-fg-muted);line-height:1.7}
+.tw-uses a{color:var(--color-fg)}
+.tw-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--cds-gap-md)}
+.tw-tname{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);color:var(--color-fg)}
+.tw-tcountries{font-size:var(--cds-font-size-caption);color:var(--color-fg);margin:4px 0 8px}
+.tw .tw-tsum{font-size:var(--cds-font-size-caption);margin:0 0 8px;line-height:1.5}
+.tw-watch{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+.tw-wl{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-scroll{overflow-x:auto}
+.tw-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;min-width:600px}
+.tw-table th{text-align:right;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:bottom;line-height:1.35}
+.tw-table th small{display:block;font-weight:400}
+.tw-table td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--color-border-line)}
+.tw-table th:nth-child(-n+2),.tw-table td.tw-cn,.tw-table td.tw-ty{text-align:left}
+.tw-ty{color:var(--color-fg-muted)}
+.tw-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tw-row h2{margin:0}
+.tw-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--cds-gap-sm);margin-top:var(--cds-gap-md)}
+.tw-mini{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px}
+.tw-mv{font-family:var(--font-anthropic-serif);font-size:20px;font-variant-numeric:tabular-nums;margin-top:2px}
+.tw-bars{position:relative;width:100%;min-height:112px;margin-top:var(--cds-gap-md)}
+.tw svg{display:block;overflow:visible}
+.tw svg text{font-family:var(--font-anthropic-sans)}
+.tw-lab{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.tw-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:6px}
+.tw-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tw-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-md)}
+.tw-links a{color:var(--color-fg);text-decoration:none;font-weight:var(--cds-font-weight-medium)}
+.tw-links p{margin:4px 0 0;font-size:var(--cds-font-size-caption)}
+.tw details{margin-top:40px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.tw-badge{display:inline-block;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.tw-chart{position:relative;width:100%;min-height:140px}
+.tw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-lg)}
+.tw-list{margin:0;padding-left:18px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.8}
+.tw-up{color:var(--color-ok)}
+.tw-down{color:var(--color-bad)}
+.tw-log{margin:0;padding-left:18px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.tw-also{margin-top:var(--cds-gap-md)}
+.tw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.tw-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--cds-font-size-caption);padding:0 0 10px;margin:0 0 12px;border-bottom:1px solid var(--color-border-line)}
+.tw-nav a{color:var(--color-fg-muted);text-decoration:none}
+.tw-nav a:hover{color:var(--color-fg)}
+.tw-nav a[aria-current]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-nav .tw-brand{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);margin-right:6px}
+.tw-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 24px}
+.tw-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tw-frame{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 4px;letter-spacing:0.02em}
+.tw-map{margin:0;padding-left:20px;color:var(--color-fg-muted);line-height:1.7;font-size:var(--cds-font-size-caption)}
+.tw-map a{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+</style>
+<div class='tw' data-read lang='en'>
+<nav class='tw-nav' id='report-nav' aria-label='World Economies report'><span class='tw-brand'>World Economies</span><a href='index.html' aria-current='page'>Start here</a><a href='inside.html'>Inside</a><a href='trade.html'>Trade</a><a href='us.html'>Deep dive: US</a><a href='china.html'>Deep dive: China</a><a href='play.html'>Play</a></nav>
+<div class='tw-key' id='type-key' aria-label='Economy types'><span>Types:</span><span><i style='background:#3E7BD6'></i>Shoppers</span><span><i style='background:#D9822B'></i>Builders</span><span><i style='background:#8E62C9'></i>Workshops</span><span><i style='background:#1F9E89'></i>Engineers</span><span><i style='background:#B8912F'></i>Resource economies</span></div>
+<div class='tw-frame'>The big question</div>
+<h1 class='tw-title' id='top'>World Economies</h1>
+<p class='tw-lede'>How does each economy make a living, and what could knock it over? This report reads 12 of the world's biggest economies the way an analyst reads a company. The big idea: economies come in a few types, and each type is exposed to different shocks. When the news breaks, this tells you who gets hurt and why.</p>
+<ol class='tw-map' id='report-map'>
+<li><a href='#types'>Start here</a>: the five types, who's exposed, and what changed this month.</li>
+<li><a href='inside.html'>Inside</a>: what drives each economy, and how healthy is it?</li>
+<li><a href='trade.html'>Trade</a>: who does each economy depend on?</li>
+<li>Deep dives on <a href='us.html'>the US</a> and <a href='china.html'>China</a>: one country up close, from who does the work to what could go wrong.</li>
+<li><a href='play.html'>Play</a>: draw an event card to see who gets hurt, or open any country's civ screen.</li>
+</ol>
+<div style='height:24px'></div>
+<div class='tw-card' id='uses'>
+<div class='tw-tname'>Use it when the news hits</div>
+<ul class='tw-uses'>
+<li>New US tariffs? Check who sells the most to the US in <a href='#exposure'>who gets hurt</a>.</li>
+<li>Oil price crash? Look at the oil and gas column, and at the resource economies.</li>
+<li>China slowing down? See who sells the most to China.</li>
+<li>Wondering about one country? Open its <a href='#profile'>profile</a>.</li>
+</ul>
+</div>
+<section class='tw-sec' id='question'>
+<div class='tw-badge'>This month's question · December 2026</div>
+<h2>New US tariffs: who's most exposed?</h2>
+<p>On November 25, 2026, the US proposed new tariffs of 15% to 35% on 14 trading partners, including China, the European Union, India, Japan, South Korea and Vietnam. Public comments are due January 5, 2027, so the final rates may still change. The tariff rate matters, but so does how much of each economy depends on selling to Americans. By that measure Vietnam is the most exposed country in the proposal: its sales to the US equal about <b class='dash-skeleton' data-draw='qcell' data-source='us_sales_gdp' data-field='pct_of_gdp' data-where='country=Vietnam' data-dec='1'>—</b>% of its GDP. China sells far more in dollars, but that's only <b class='dash-skeleton' data-draw='qcell' data-source='us_sales_gdp' data-field='pct_of_gdp' data-where='country=China' data-dec='1'>—</b>% of its huge economy. Mexico leans on US buyers even more, at <b class='dash-skeleton' data-draw='qcell' data-source='us_sales_gdp' data-field='pct_of_gdp' data-where='country=Mexico' data-dec='1'>—</b>% of GDP, but it was left out of this round.</p>
+<div class='tw-leg' style='margin:0 0 8px'><span><span class='tw-sw' data-qsw='c'></span>In the proposal</span><span><span class='tw-sw' data-qsw='m'></span>Not in the proposal</span></div>
+<div class='tw-chart dash-skeleton' id='question-chart' data-draw='q_chart' data-source='us_sales_gdp tariff_2026' style='min-height:280px'></div>
+<div class='tw-cap'>Goods exports to the US in 2023 as a share of 2024 GDP, shown only where the US is a top 5 customer. Rates are the headline proposed rates; some have lower rates if a trade deal is reached, and some products, such as chips from South Korea, are exempt. Saudi Arabia doesn't report where most of its exports go.</div>
+<p class='tw-k tw-also'><b>Also in the news:</b> the Strait of Hormuz closure has pushed oil prices up. That usually helps oil exporters, but Saudi Arabia ships much of its oil through the strait, and the IMF now expects its economy to shrink in 2026.</p>
+</section>
+<section class='tw-sec' id='changed'>
+<h2>What changed in the latest data</h2>
+<p>The biggest moves from 2024 to 2025, the newest full year of data. Each refresh adds a line to the update log below.</p>
+<div class='tw-two'>
+<div><h3 id='growth-movers-h'>Growth</h3><ul class='tw-list dash-skeleton' data-draw='growth_movers' data-source='movers'></ul></div>
+<div><h3 id='inflation-movers-h'>Inflation</h3><ul class='tw-list dash-skeleton' data-draw='inflation_movers' data-source='movers'></ul></div>
+</div>
+<div class='tw-cap'>Real GDP growth and consumer price inflation, World Bank. 2025 figures are early estimates. US inflation for 2025 isn't reported yet.</div>
+<h3 id='log-h'>Update log</h3>
+<ul class='tw-log dash-skeleton' data-draw='changelog' data-source='changelog'></ul>
+</section>
+<section class='tw-sec' id='types'>
+<h2>Five kinds of economy</h2>
+<p>Each country is grouped by what drives it: who spends, what it sells and who it sells to. The types are a simplification, and some countries sit between two.</p>
+<div class='tw-types dash-skeleton' id='types-grid' data-draw='types' data-source='types personalities' style='min-height:200px'></div>
+</section>
+<section class='tw-sec' id='exposure'>
+<h2>Who gets hurt if…</h2>
+<p>Each column is a common shock. The darker the cell, the more exposed the country. Mexico is the most exposed to a US slowdown or tariffs, Brazil to a slowdown in China, and Nigeria and Saudi Arabia to an oil price crash. Vietnam's trade is worth more than its whole economy, so any trade war reaches it.</p>
+<div class='tw-scroll'><table class='tw-table' id='exposure-table' data-source='exposure' data-row-key='country'><thead><tr><th data-field='country'>Country</th><th data-field='type'>Type</th><th data-field='to_us'>Exports to the US<small>US tariffs or slowdown</small></th><th data-field='to_china'>Exports to China<small>China slowdown</small></th><th data-field='oil_gas_pct'>Oil and gas in exports<small>Oil price crash</small></th><th data-field='trade_pct_gdp'>Trade vs GDP<small>Any trade war</small></th></tr></thead><tbody data-draw='exposure'></tbody></table></div>
+<div class='tw-cap'>Shares of goods exports, 2023. '&lt;5%' means that country isn't among the top 5 customers. Oil and gas counts only products in a country's top 5 exports, so small amounts may be missed. Saudi Arabia doesn't report where most of its exports go. Trade vs GDP is exports plus imports of goods and services; Nigeria's isn't reported.</div>
+</section>
+<section class='tw-sec' id='profile'>
+<div class='tw-row'><h2>Country profile</h2><select class='dash-select' id='tw-country' aria-label='Country'><option>United States</option><option>China</option><option>Germany</option><option>Japan</option><option>India</option><option>Mexico</option><option>Brazil</option><option>United Kingdom</option><option>South Korea</option><option>Vietnam</option><option>Saudi Arabia</option><option>Nigeria</option></select></div>
+<div class='tw-card dash-skeleton' id='profile-type' data-draw='p_type' data-source='personalities types' style='min-height:90px'></div>
+<div class='tw-minis dash-skeleton' id='profile-stats' data-draw='p_stats' data-source='vitals gdp_size' style='min-height:60px'></div>
+<div class='tw-bars dash-skeleton' id='profile-bars' data-draw='p_bars' data-source='gdp_mix world_sectors'></div>
+<div class='tw-leg'><span><span class='tw-sw' data-sw='0'></span>Consumers or services</span><span><span class='tw-sw' data-sw='1'></span>Investment or industry</span><span><span class='tw-sw' data-sw='2'></span>Government or farming</span></div>
+<div class='tw-minis dash-skeleton' id='profile-trade' data-draw='p_trade' data-source='exposure partners products' style='min-height:60px'></div>
+<div class='tw-cap'>GDP, who spends and debt are from the World Bank and IMF for 2024–25; trade is 2023; GDP per person is an IMF estimate for 2026. Nigeria doesn't report who spends.</div>
+</section>
+<section class='tw-sec' id='more'>
+<h2>Go deeper</h2>
+<div class='tw-links'>
+<div class='tw-card'><a href='inside.html'>Inside 12 economies</a><p class='tw-k'>What drives each economy, how that changed since 2000, and a vital-signs scorecard.</p></div>
+<div class='tw-card'><a href='trade.html'>Who depends on whom</a><p class='tw-k'>Trade partners, top exports and exposure to the US and China.</p></div>
+<div class='tw-card'><a href='us.html'>Deep dive: the US</a><p class='tw-k'>How American work has changed: jobs, pay and unemployment over a century, with a world comparison.</p></div>
+<div class='tw-card'><a href='china.html'>Deep dive: China</a><p class='tw-k'>From farms to the world's workshop, the building boom, a shrinking workforce, and what could knock it over.</p></div>
+</div>
+</section>
+<details><summary>About this report</summary><p>The five types and each country's description are Claude's judgment, based on the figures in this report, not an official classification. Data comes from the World Bank, the IMF and the World Bank's WITS trade database. Years differ by measure because each source publishes on its own schedule; each caption names the year. Numbers are snapshots and will change when the report is refreshed.</p></details>
+</div>
+<footer class='site-footer'>World Economies is a living report by <a href='https://bdavey.co/'>Brett Davey</a>, built with Claude. Data from the World Bank, IMF, BLS and WITS; each chart names its source and year. <a href='https://github.com/bdavey619/world-economies'>Code and data on GitHub</a>.</footer>
+<script src='assets/lens.js'></script>
+<script src='js/start-app.js'></script>
+<script src='js/start-news.js'></script>
+</body>
+</html>

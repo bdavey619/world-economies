@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Who depends on whom · World Economies</title>
+<meta name='description' content="Trade partners, top exports and exposure to the US and China for 12 economies.">
+<link rel='stylesheet' href='assets/site.css'>
+<script src='https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'></script>
+<script>window.DASH_SOURCES={'profile':'data/trade.csv','partners':'data/partners.csv','products':'data/products.csv'};</script>
+<script src='assets/dash.js'></script>
+</head>
+<body>
+<style>
+.tw{max-width:860px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.tw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.tw-lede{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);line-height:1.6}
+.tw b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.tw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tw-k,.tw-s,.tw-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tw-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:32px;font-variant-numeric:tabular-nums;margin:4px 0}
+.tw-sec{margin:40px 0 0}
+.tw-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
+.tw-sec h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:24px 0 8px}
+.tw-sec p{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);line-height:1.6}
+.tw-chart{position:relative;width:100%;min-height:140px}
+.tw-cap{margin-top:6px;line-height:1.5}
+.tw-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:6px}
+.tw-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tw svg{display:block;overflow:visible}
+.tw svg text{font-family:var(--font-anthropic-sans)}
+.tw-lab{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.tw-val{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.tw-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tw-row h2{margin:0}
+.tw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.tw details{margin-top:40px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.tw details a{color:inherit}
+.tw-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--cds-font-size-caption);padding:0 0 10px;margin:0 0 12px;border-bottom:1px solid var(--color-border-line)}
+.tw-nav a{color:var(--color-fg-muted);text-decoration:none}
+.tw-nav a:hover{color:var(--color-fg)}
+.tw-nav a[aria-current]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-nav .tw-brand{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);margin-right:6px}
+.tw-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 24px}
+.tw-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tw-frame{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 4px;letter-spacing:0.02em}
+</style>
+<div class='tw' data-read lang='en'>
+<nav class='tw-nav' id='report-nav' aria-label='World Economies report'><span class='tw-brand'>World Economies</span><a href='index.html'>Start here</a><a href='inside.html'>Inside</a><a href='trade.html' aria-current='page'>Trade</a><a href='us.html'>Deep dive: US</a><a href='china.html'>Deep dive: China</a><a href='play.html'>Play</a></nav>
+<div class='tw-key' id='type-key' aria-label='Economy types'><span>Types:</span><span><i style='background:#3E7BD6'></i>Shoppers</span><span><i style='background:#D9822B'></i>Builders</span><span><i style='background:#8E62C9'></i>Workshops</span><span><i style='background:#1F9E89'></i>Engineers</span><span><i style='background:#B8912F'></i>Resource economies</span></div>
+<div class='tw-frame'>Part 2 · Who does each economy depend on?</div>
+<h1 class='tw-title' id='top'>Who depends on whom</h1>
+<p class='tw-lede'>Trade shows what each economy is good at, and who it leans on. Mexico sends <b class='dash-skeleton' data-draw='cell' data-source='concentration' data-field='top_partner_share' data-where='country=Mexico'>—</b>% of its exports to a single customer, the United States. Nigeria earns <b class='dash-skeleton' data-draw='cell' data-source='concentration' data-field='top_product_share' data-where='country=Nigeria'>—</b>% of its export income from crude oil. And the US, the world's biggest buyer, depends on trade less than any of the other 11 economies here.</p>
+<div class='tw-kpis' id='kpis'>
+<div class='tw-card'><div class='tw-k'>Mexico's exports sold to the US</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='concentration' data-field='top_partner_share' data-where='country=Mexico'>—</span>%</div><div class='tw-s'>One customer, most of the economy's sales abroad</div></div>
+<div class='tw-card'><div class='tw-k'>Nigeria's exports that are crude oil</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='concentration' data-field='top_product_share' data-where='country=Nigeria'>—</span>%</div><div class='tw-s'>One product, so oil prices drive the economy</div></div>
+<div class='tw-card'><div class='tw-k'>Vietnam's trade vs its GDP</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='profile' data-field='trade_pct_gdp' data-where='country=Vietnam'>—</span>%</div><div class='tw-s'>A factory floor for the world</div></div>
+<div class='tw-card'><div class='tw-k'>US trade vs its GDP</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='profile' data-field='trade_pct_gdp' data-where='country=United States'>—</span>%</div><div class='tw-s'>The lowest of the 12</div></div>
+</div>
+<section class='tw-sec' id='reliance'>
+<h2>How much each economy runs on trade</h2>
+<p>Vietnam's trade is worth more than its entire economy: it imports parts, assembles them and ships the finished goods out again. The US sits at the other end, because its huge home market buys most of what Americans make.</p>
+<div class='tw-chart dash-skeleton' id='reliance-chart' data-draw='reliance' data-source='concentration' style='min-height:308px'></div>
+<div class='tw-cap'>Exports plus imports of goods and services, as a share of GDP, 2023. It can top 100% because the same value is counted on the way in and on the way out. Nigeria's figure isn't reported.</div>
+</section>
+<section class='tw-sec' id='customers'>
+<h2>Each country's biggest customer</h2>
+<p><b class='dash-skeleton' data-draw='cell' data-source='us_first'>—</b> of these 12 economies sell more to the United States than anywhere else. Brazil and South Korea are the exceptions that lean on China, and the US's own biggest customer is Canada.</p>
+<div class='tw-leg'><span><span class='tw-sw' data-sw='0'></span>Sells most to the US</span><span><span class='tw-sw' data-sw='1'></span>Sells most to China</span><span><span class='tw-sw' data-sw='m'></span>Elsewhere</span></div>
+<div class='tw-chart dash-skeleton' id='customers-chart' data-draw='customers' data-source='concentration' style='min-height:308px'></div>
+<div class='tw-cap'>Share of goods exports going to the single largest customer, 2023. Saudi Arabia is left out because it doesn't report where most of its exports go.</div>
+</section>
+<section class='tw-sec' id='products'>
+<h2>How much rides on a single product</h2>
+<p>Nigeria and Saudi Arabia get <b class='dash-skeleton' data-draw='cell' data-source='concentration' data-field='top_product_share' data-where='country=Nigeria'>—</b>% and <b class='dash-skeleton' data-draw='cell' data-source='concentration' data-field='top_product_share' data-where='country=Saudi Arabia'>—</b>% of their export income from crude oil, so when oil prices fall, their whole economy feels it. Germany, Japan, Mexico, China and the US sell such a wide range of goods that no single product reaches 7%.</p>
+<div class='tw-chart dash-skeleton' id='products-chart' data-draw='products' data-source='concentration' style='min-height:336px'></div>
+<div class='tw-cap'>Share of goods exports from the single biggest product, 2023, by 6-digit trade code. Red bars mark a dependence of a quarter or more. Product names are simplified from official trade codes.</div>
+</section>
+<section class='tw-sec' id='uschina'>
+<h2>Caught between the US and China</h2>
+<p>Japan, South Korea and Vietnam each sell a big share of their exports to both giants, which leaves them exposed in any US–China trade fight. Mexico is almost entirely tied to the US, Brazil leans toward China.</p>
+<div class='tw-leg'><span><span class='tw-sw' data-sw='0'></span>Share sold to the US</span><span><span class='tw-sw' data-sw='1'></span>Share sold to China</span></div>
+<div class='tw-chart dash-skeleton' id='uschina-chart' data-draw='uschina' data-source='us_china' style='min-height:380px'></div>
+<div class='tw-cap'>Share of goods exports, 2023. A dot only shows where the US or China is among a country's top 5 customers; '&lt;5th' means it ranks lower.</div>
+</section>
+<section class='tw-sec' id='explorer'>
+<div class='tw-row'><h2>Explore one country</h2><select class='dash-select' id='tw-country' aria-label='Country'><option>United States</option><option>China</option><option>Germany</option><option>Japan</option><option>India</option><option>Mexico</option><option>Brazil</option><option>United Kingdom</option><option>South Korea</option><option>Vietnam</option><option>Saudi Arabia</option><option>Nigeria</option></select></div>
+<div class='tw-kpis dash-skeleton' id='x-summary' data-draw='xsummary' data-source='concentration'></div>
+<div class='tw-two' style='margin-top:20px'>
+<div><h3 id='x-partners-h'>Top 5 customers</h3><div class='tw-chart dash-skeleton' id='x-partners' data-draw='xpartners' data-source='partners'></div></div>
+<div><h3 id='x-products-h'>Top 5 exports</h3><div class='tw-chart dash-skeleton' id='x-products' data-draw='xproducts' data-source='products'></div></div>
+</div>
+<div class='tw-cap'>Goods only, 2023. 'Other Asia' is the UN's label for Taiwan. 'Not specified' means the country didn't report a destination.</div>
+</section>
+<details><summary>Definitions and sources</summary><p>Export and import totals, customers and products cover goods only, from the World Bank's WITS trade database for 2023, the latest full year for all 12 countries. Services, like tourism, software and finance, aren't included, which understates countries such as the US and UK whose strengths are in services. Trade as a share of GDP does include services. Product names are simplified from 6-digit Harmonized System trade codes.</p><p><a href='https://wits.worldbank.org/CountryProfile/en/Country/USA/Year/LTST/Summary'>World Bank WITS country trade summaries</a> (one page per country, same layout)</p></details>
+</div>
+<footer class='site-footer'>World Economies is a living report by <a href='https://bdavey.co/'>Brett Davey</a>, built with Claude. Data from the World Bank, IMF, BLS and WITS; each chart names its source and year. <a href='https://github.com/bdavey619/world-economies'>Code and data on GitHub</a>.</footer>
+<script src='assets/lens.js'></script>
+<script src='js/trade-app.js'></script>
+</body>
+</html>

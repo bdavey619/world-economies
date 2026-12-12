@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Inside 12 economies · World Economies</title>
+<meta name='description' content="What drives each of 12 economies, how that changed since 2000, and a vital-signs scorecard.">
+<link rel='stylesheet' href='assets/site.css'>
+<script src='https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'></script>
+<script>window.DASH_SOURCES={'gdp_mix':'data/gdp_mix.csv','gdp_size':'data/gdp_size.csv','growth':'data/growth.csv','vitals':'data/vitals.csv'};</script>
+<script src='assets/dash.js'></script>
+</head>
+<body>
+<style>
+.tw{max-width:860px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.tw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.tw-lede{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);line-height:1.6}
+.tw b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.tw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tw-k,.tw-s,.tw-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tw-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:32px;font-variant-numeric:tabular-nums;margin:4px 0}
+.tw-sec{margin:40px 0 0}
+.tw-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
+.tw-sec p{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);line-height:1.6}
+.tw-chart{position:relative;width:100%;min-height:140px}
+.tw-cap{margin-top:6px;line-height:1.5}
+.tw-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:6px}
+.tw-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tw-ring{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;border:2px solid var(--cds-chart-muted);vertical-align:-1px}
+.tw svg{display:block;overflow:visible}
+.tw svg text{font-family:var(--font-anthropic-sans)}
+.tw-lab{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.tw-val{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.tw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--color-fg);white-space:nowrap;opacity:0;top:0;left:0}
+.tw-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tw-row h2{margin:0}
+.tw-scroll{overflow-x:auto}
+.tw-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;min-width:620px}
+.tw-table th{text-align:right;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:bottom}
+.tw-table td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--color-border-line)}
+.tw-table th:first-child,.tw-table td.tw-cn{text-align:left}
+.tw-flag{color:var(--color-bad);font-weight:var(--cds-font-weight-medium)}
+.tw details{margin-top:40px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.tw details a{color:inherit}
+.tw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.tw-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--cds-font-size-caption);padding:0 0 10px;margin:0 0 12px;border-bottom:1px solid var(--color-border-line)}
+.tw-nav a{color:var(--color-fg-muted);text-decoration:none}
+.tw-nav a:hover{color:var(--color-fg)}
+.tw-nav a[aria-current]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-nav .tw-brand{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);margin-right:6px}
+.tw-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 24px}
+.tw-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tw-frame{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 4px;letter-spacing:0.02em}
+</style>
+<div class='tw' data-read lang='en'>
+<nav class='tw-nav' id='report-nav' aria-label='World Economies report'><span class='tw-brand'>World Economies</span><a href='index.html'>Start here</a><a href='inside.html' aria-current='page'>Inside</a><a href='trade.html'>Trade</a><a href='us.html'>Deep dive: US</a><a href='china.html'>Deep dive: China</a><a href='play.html'>Play</a></nav>
+<div class='tw-key' id='type-key' aria-label='Economy types'><span>Types:</span><span><i style='background:#3E7BD6'></i>Shoppers</span><span><i style='background:#D9822B'></i>Builders</span><span><i style='background:#8E62C9'></i>Workshops</span><span><i style='background:#1F9E89'></i>Engineers</span><span><i style='background:#B8912F'></i>Resource economies</span></div>
+<div class='tw-frame'>Part 1 · What drives each economy, and how healthy is it?</div>
+<h1 class='tw-title' id='top'>Inside 12 economies</h1>
+<p class='tw-lede'>Every economy runs on a different engine. In the US, consumers drive <b class='dash-skeleton' data-draw='cell' data-source='mix_latest' data-field='consumers' data-where='country=United States' data-dec='1'>—</b>% of GDP. In China, building and investing make up <b class='dash-skeleton' data-draw='cell' data-source='mix_latest' data-field='investment' data-where='country=China' data-dec='1'>—</b>%. That engine also explains the biggest shift in economic weight of the past generation: China went from <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_1990' data-where='country=China' data-dec='1'>—</b>% of the world economy in 1990 to <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_2024' data-where='country=China' data-dec='1'>—</b>% in 2024, while Japan fell from <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_1990' data-where='country=Japan' data-dec='1'>—</b>% to <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_2024' data-where='country=Japan' data-dec='1'>—</b>%.</p>
+<div class='tw-kpis' id='kpis'>
+<div class='tw-card'><div class='tw-k'>US GDP from consumer spending</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='mix_latest' data-field='consumers' data-where='country=United States' data-dec='1'>—</span>%</div><div class='tw-s'>A shopper economy, 2024</div></div>
+<div class='tw-card'><div class='tw-k'>China's GDP from investment</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='mix_latest' data-field='investment' data-where='country=China' data-dec='1'>—</span>%</div><div class='tw-s'>Factories, roads and housing, 2024</div></div>
+<div class='tw-card'><div class='tw-k'>Japan's government debt</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='vitals' data-field='gov_debt_pct_gdp_2025' data-where='country=Japan'>—</span>%</div><div class='tw-s'>Of GDP, the highest of the 12, 2025</div></div>
+<div class='tw-card'><div class='tw-k'>Nigeria's inflation</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='vitals' data-field='inflation_pct' data-where='country=Nigeria' data-dec='1'>—</span>%</div><div class='tw-s'>Rise in consumer prices, 2025</div></div>
+</div>
+<section class='tw-sec' id='mix'>
+<h2>What drives each economy</h2>
+<p>GDP is everything a country spends, split by who spends it. Mexico and the US lean on shoppers. China, India, Saudi Arabia and Vietnam pour much more into investment, which builds future growth but can leave empty buildings if it goes too far. Net exports, the gap between what a country sells abroad and what it buys, adds to some economies and subtracts from others.</p>
+<div class='tw-leg'><span><span class='tw-sw' data-sw='0'></span>Consumers</span><span><span class='tw-sw' data-sw='1'></span>Investment</span><span><span class='tw-sw' data-sw='2'></span>Government</span></div>
+<div class='tw-chart dash-skeleton' id='mix-chart' data-draw='mixstack' data-source='mix_latest' style='min-height:330px'></div>
+<div class='tw-cap'>Share of GDP, 2024. Investment is business equipment, buildings, housing and inventories. Government is public spending on services and salaries, not transfers like pensions. The three can add up to more than 100% when a country imports more than it exports. Nigeria doesn't report this breakdown.</div>
+</section>
+<section class='tw-sec' id='shift'>
+<div class='tw-row'><h2>How the engines changed since 2000</h2><select class='dash-select' id='tw-metric' aria-label='Kind of spending'><option value='consumers'>Consumers</option><option value='investment'>Investment</option><option value='government'>Government</option></select></div>
+<p>China's consumers went from <b class='dash-skeleton' data-draw='cell' data-source='mix_shift' data-field='consumers_2000' data-where='country=China' data-dec='1'>—</b>% of GDP to <b class='dash-skeleton' data-draw='cell' data-source='mix_shift' data-field='consumers_2024' data-where='country=China' data-dec='1'>—</b>% as the country built at record speed, and Vietnam's consumer share fell even more as factories moved in. Switch to investment to see India's build-out, or to government to see South Korea's and the UK's states grow.</p>
+<div class='tw-leg'><span><span class='tw-ring'></span>2000</span><span><span class='tw-sw' data-sw='0'></span>2024</span></div>
+<div class='tw-chart dash-skeleton' id='shift-chart' data-draw='shift' data-source='mix_shift' style='min-height:328px'></div>
+<div class='tw-cap'>Share of GDP from the selected kind of spending, 2000 and 2024, sorted by change.</div>
+</section>
+<section class='tw-sec' id='weight'>
+<h2>Who got bigger, and who shrank</h2>
+<p>The US is about a quarter of the world economy, the same as in 1990. China rose more than tenfold, mostly at the expense of Japan and Europe, whose shares fell as their economies stalled and their currencies weakened against the dollar.</p>
+<div class='tw-leg'><span><span class='tw-ring'></span>1990</span><span><span class='tw-sw' data-sw='0'></span>2024, gained share</span><span><span class='tw-sw' data-sw='c'></span>2024, lost share</span></div>
+<div class='tw-chart dash-skeleton' id='weight-chart' data-draw='worldshare' data-source='world_share' style='min-height:356px'></div>
+<div class='tw-cap'>Share of world GDP in current US dollars. Exchange-rate swings move these shares as well as real growth.</div>
+</section>
+<section class='tw-sec' id='growth'>
+<h2>Growth over the past decade</h2>
+<p>Fast-growing India, Vietnam and China are still catching up, so they grow faster than rich countries. Among the rich economies, the US and South Korea have grown fastest. Germany, Japan and Brazil averaged under 1% a year.</p>
+<div class='tw-chart dash-skeleton' id='growth-chart' data-draw='growthbar' data-source='growth_avg' style='min-height:336px'></div>
+<div class='tw-cap'>Average yearly real GDP growth, 2015 to 2024, with growth in 2025. Red marks an average under 1%.</div>
+</section>
+<section class='tw-sec' id='vitals'>
+<h2>Vital signs</h2>
+<p>No economy here is healthy on every measure. The US grows faster than other rich countries but owes <b class='dash-skeleton' data-draw='cell' data-source='vitals' data-field='gov_debt_pct_gdp_2025' data-where='country=United States'>—</b>% of GDP and buys more from the world than it sells. Germany and Japan earn more from the world than they spend there, but barely grow. India and Vietnam grow fast from a low base, with GDP per person a fraction of the rich countries'.</p>
+<div class='tw-scroll'><table class='tw-table' id='vitals-table' data-source='vitals' data-row-key='country'><thead><tr><th data-field='country'>Country</th><th data-field='gdp_growth_2025'>Growth 2025</th><th data-field='inflation_pct'>Inflation 2025</th><th data-field='unemployment_2024'>Unemploy- ment 2024</th><th data-field='gov_debt_pct_gdp_2025'>Govt debt, % GDP</th><th data-field='current_account_pct_gdp_2025'>Current account, % GDP</th><th data-field='pop_65plus_2024'>Age 65+</th><th data-field='gdp_per_capita_usd_2026'>GDP per person</th></tr></thead><tbody data-draw='vitals'></tbody></table></div>
+<div class='tw-cap'>Red marks a warning sign: growth under 1%, inflation over 5%, unemployment over 6%, government debt over 100% of GDP, a current-account deficit over 3% of GDP (buying much more from abroad than it earns), or a fifth or more of people 65 and older. US inflation is for 2024, the latest year reported. GDP per person is an IMF estimate for 2026.</div>
+</section>
+<section class='tw-sec' id='aging'>
+<h2>Getting older</h2>
+<p>Japan's share of people 65 and older rose from <b class='dash-skeleton' data-draw='cell' data-source='vitals' data-field='pop_65plus_2000' data-where='country=Japan' data-dec='0'>—</b>% to <b class='dash-skeleton' data-draw='cell' data-source='vitals' data-field='pop_65plus_2024' data-where='country=Japan' data-dec='0'>—</b>%, and South Korea's nearly tripled. An older population means fewer workers supporting more retirees, which slows growth and strains budgets. India, Nigeria and Saudi Arabia are still young.</p>
+<div class='tw-leg'><span><span class='tw-ring'></span>2000</span><span><span class='tw-sw' data-sw='0'></span>2024</span><span><span class='tw-sw' data-sw='c'></span>2024, a fifth or more</span></div>
+<div class='tw-chart dash-skeleton' id='aging-chart' data-draw='aging' data-source='vitals' style='min-height:356px'></div>
+<div class='tw-cap'>Share of the population aged 65 and older.</div>
+</section>
+<details><summary>Definitions and sources</summary><p>GDP mix, GDP in dollars, growth, inflation, the current account, unemployment (a modeled ILO estimate) and the population over 65 come from the World Bank's World Development Indicators. Government debt is general government gross debt for 2025 and GDP per person is a 2026 estimate, both from the IMF's April 2026 World Economic Outlook. The 2025 figures are early estimates and may be revised. Nigeria doesn't report its GDP by type of spending.</p><p><a href='https://data.worldbank.org/'>World Bank Open Data</a> · <a href='https://en.wikipedia.org/wiki/List_of_countries_by_government_debt'>Government debt by country (IMF data)</a> · <a href='https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)_per_capita'>GDP per person by country (IMF data)</a></p></details>
+</div>
+<footer class='site-footer'>World Economies is a living report by <a href='https://bdavey.co/'>Brett Davey</a>, built with Claude. Data from the World Bank, IMF, BLS and WITS; each chart names its source and year. <a href='https://github.com/bdavey619/world-economies'>Code and data on GitHub</a>.</footer>
+<script src='assets/lens.js'></script>
+<script src='js/inside-app.js'></script>
+</body>
+</html>

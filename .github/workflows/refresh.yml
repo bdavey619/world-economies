@@ -1,0 +1,41 @@
+name: Monthly data refresh
+
+# Runs on the 12th of each month, after the US jobs report (usually the first Friday)
+# and in time to catch World Bank and IMF updates. Opens a pull request; nothing
+# goes live until it is merged.
+on:
+  schedule:
+    - cron: '17 15 12 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch new data
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python scripts/refresh.py
+      - name: Check data and pages
+        id: check
+        run: |
+          python scripts/check.py --report check-report.md || echo "failed=true" >> "$GITHUB_OUTPUT"
+          cat refresh-summary.md check-report.md > pr-body.md
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data-refresh
+          delete-branch: true
+          commit-message: 'Data refresh ${{ github.run_id }}'
+          title: ${{ steps.check.outputs.failed == 'true' && 'Data refresh (checks failed, needs a look)' || 'Monthly data refresh' }}
+          body-path: pr-body.md
+          add-paths: site/data/*.csv
+          labels: data-refresh

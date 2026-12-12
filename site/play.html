@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Play the world economy · World Economies</title>
+<meta name='description' content="Draw an event card to see which economies get hurt, or open any country’s civ screen.">
+<link rel='stylesheet' href='assets/site.css'>
+<script src='https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'></script>
+<script>window.DASH_SOURCES={'gdp_size':'data/gdp_size.csv','vitals':'data/vitals.csv','world_sectors':'data/world_sectors.csv','partners':'data/partners.csv','products':'data/products.csv','personalities':'data/personalities.csv','types':'data/types.csv','trade':'data/trade.csv'};</script>
+<script src='assets/dash.js'></script>
+</head>
+<body>
+<style>
+.tw{max-width:880px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.tw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.tw-lede{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);line-height:1.6}
+.tw-sec{margin:40px 0 0}
+.tw-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
+.tw-sec p{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);line-height:1.6}
+.tw-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:8px;line-height:1.5}
+.tw-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 14px}
+.tw-deck button{font:inherit;font-size:var(--cds-font-size-caption);text-align:left;background:var(--color-panel);color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px;cursor:pointer;min-height:58px}
+.tw-deck button small{display:block;color:var(--color-fg-muted);font-size:11px;margin-bottom:2px;letter-spacing:0.04em}
+.tw-deck button.on{border:2px solid var(--color-fg);padding:9px 11px}
+.tw-event{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);margin:0 0 14px}
+.tw-cname{font-family:var(--font-anthropic-serif);font-size:22px;margin:0 0 6px}
+.tw .tw-cstory{margin:0;color:var(--color-fg-muted);line-height:1.6}
+.tw .tw-news{margin:10px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg)}
+.tw-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.tw-tile{font:inherit;text-align:left;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px;background:var(--color-panel);color:var(--color-fg);cursor:pointer;min-height:84px}
+.tw-tile.tw-high{background:color-mix(in srgb, var(--cds-chart-status-critical) 42%, var(--color-panel))}
+.tw-tile.tw-med{background:color-mix(in srgb, var(--cds-chart-status-critical) 16%, var(--color-panel))}
+.tw-tile.tw-na{opacity:0.6}
+.tw-tc{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.tw-tv{font-family:var(--font-anthropic-serif);font-size:24px;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.tw-ts,.tw-ys{font-size:11px;color:var(--color-fg-muted);line-height:1.35}
+.tw-verdict{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:12px;line-height:1.6}
+.tw-vk{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.tw-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tw-row h2{margin:0}
+.tw-civ{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tw-civname{font-family:var(--font-anthropic-serif);font-size:28px;margin:0 0 6px}
+.tw-badge{display:inline-block;font-size:var(--cds-font-size-caption);border:2px solid var(--color-border-line);border-radius:999px;padding:2px 10px}
+.tw .tw-why{margin:10px 0;color:var(--color-fg-muted);line-height:1.6}
+.tw-facts{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.7}
+.tw-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:22px 0 8px}
+.tw-yields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tw-yield,.tw-pen{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px;background:var(--color-bg)}
+.tw-yname{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.tw-yv,.tw-pv{font-family:var(--font-anthropic-serif);font-size:22px;font-variant-numeric:tabular-nums;margin:2px 0}
+.tw-pips{display:flex;gap:2px;margin:6px 0 3px}
+.tw-pip{flex:1;height:6px;border-radius:2px;background:var(--cds-chart-grid)}
+.tw-pip.on{background:var(--cds-chart-status-ok, var(--color-ok))}
+.tw-pip.off{opacity:0}
+.tw-pens{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tw-pen.tw-bad{border-color:var(--color-bad)}
+.tw-pen.tw-bad .tw-pv{color:var(--color-bad)}
+.tw-warn{font-size:11px;color:var(--color-bad);margin-top:2px}
+.tw-weak{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.7;margin-top:12px}
+.tw details{margin-top:40px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.tw-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--cds-font-size-caption);padding:0 0 10px;margin:0 0 12px;border-bottom:1px solid var(--color-border-line)}
+.tw-nav a{color:var(--color-fg-muted);text-decoration:none}
+.tw-nav a:hover{color:var(--color-fg)}
+.tw-nav a[aria-current]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-nav .tw-brand{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);margin-right:6px}
+.tw-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 24px}
+.tw-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tw-frame{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 4px;letter-spacing:0.02em}
+</style>
+<div class='tw' data-read lang='en'>
+<nav class='tw-nav' id='report-nav' aria-label='World Economies report'><span class='tw-brand'>World Economies</span><a href='index.html'>Start here</a><a href='inside.html'>Inside</a><a href='trade.html'>Trade</a><a href='us.html'>Deep dive: US</a><a href='china.html'>Deep dive: China</a><a href='play.html' aria-current='page'>Play</a></nav>
+<div class='tw-key' id='type-key' aria-label='Economy types'><span>Types:</span><span><i style='background:#3E7BD6'></i>Shoppers</span><span><i style='background:#D9822B'></i>Builders</span><span><i style='background:#8E62C9'></i>Workshops</span><span><i style='background:#1F9E89'></i>Engineers</span><span><i style='background:#B8912F'></i>Resource economies</span></div>
+<div class='tw-frame'>Play · Who gets hurt, and why?</div>
+<h1 class='tw-title' id='top'>Play the world economy</h1>
+<p class='tw-lede'>Treat the 12 economies like civilizations in a strategy game. Draw an event card to see who gets hit when the world changes, then open any country's civ screen to see its yields, its weak spots and the cards it fears most. Every number comes from the same data as the rest of the report.</p>
+<section class='tw-sec' id='events'>
+<h2>Draw an event card</h2>
+<p>Each card is a shock that really happens. Pick one and the board lights up: the darker the tile, the harder that economy is hit. Tap a country to open its civ screen.</p>
+<div class='tw-deck' id='deck' role='group' aria-label='Event cards'><button type='button' data-card='tariffs' id='card-tariffs'><small>Event 1</small>US raises tariffs</button><button type='button' data-card='china' id='card-china'><small>Event 2</small>China slows down</button><button type='button' data-card='oil' id='card-oil'><small>Event 3</small>Oil price crash</button><button type='button' data-card='tradewar' id='card-tradewar'><small>Event 4</small>Global trade war</button><button type='button' data-card='rates' id='card-rates'><small>Event 5</small>Interest rates jump</button><button type='button' data-card='aging' id='card-aging'><small>Event 6</small>The aging wave</button></div>
+<div class='tw-event dash-skeleton' id='event-card' data-draw='cardinfo' data-source='cards'></div>
+<div class='tw-board dash-skeleton' id='board' data-draw='board' data-source='cards' style='min-height:280px'></div>
+<div class='tw-verdict dash-skeleton' id='verdict' data-draw='verdict' data-source='cards'></div>
+<div class='tw-cap'>Hit hard and feels it use fixed cutoffs for each card, chosen by Claude: US or China sales of 10% and 3%, or 5% and 2%, of GDP; oil and gas of 30% and 10% of exports; trade of 80% and 50% of GDP; debt of 100% and 70% of GDP; and 20% and 15% of people over 65. Trade figures are goods only, 2023, against 2024 GDP. Oil and gas counts only a country's top 5 exports. Saudi Arabia doesn't report where most of its exports go.</div>
+</section>
+<section class='tw-sec' id='civ'>
+<div class='tw-row'><h2>Civ screen</h2><select class='dash-select' id='tw-civ' aria-label='Country'><option>United States</option><option>China</option><option>Germany</option><option>Japan</option><option>India</option><option selected>Mexico</option><option>Brazil</option><option>United Kingdom</option><option>South Korea</option><option>Vietnam</option><option>Saudi Arabia</option><option>Nigeria</option></select></div>
+<div class='tw-civ'>
+<div class='dash-skeleton' id='civ-head' data-draw='civhead' data-source='civ personalities types' style='min-height:120px'></div>
+<div class='tw-h3' id='yields-h'>Yields</div>
+<div class='tw-yields dash-skeleton' id='yields' data-draw='yields' data-source='civ' style='min-height:120px'></div>
+<div class='tw-cap'>Bars show rank among the 12: a full bar is #1. Farmland is high in poorer, younger economies and low in rich ones, so more isn't always better.</div>
+<div class='tw-h3' id='penalties-h'>Problems</div>
+<div class='tw-pens dash-skeleton' id='penalties' data-draw='penalties' data-source='civ' style='min-height:90px'></div>
+<div class='tw-weak dash-skeleton' id='weak' data-draw='weak' data-source='civ cards'></div>
+</div>
+<div class='tw-cap'>GDP is 2024 and growth 2025 (World Bank); GDP per person is an IMF estimate for 2026; government debt is 2025 (IMF); inflation is 2025 (US 2024); unemployment, age and jobs by sector are World Bank and ILO estimates. Warning signs match the vital-signs table on the Inside page: debt over 100% of GDP, inflation over 5%, unemployment over 6%, or a fifth of people 65 and older.</div>
+</section>
+<details><summary>How the game maps to the data</summary><p>Gold is GDP in US dollars. Wealth is GDP per person. Growth is real GDP growth. Production is the share of workers in industry, which includes factories, construction and mining. Commerce is exports plus imports as a share of GDP. Farmland is the share of workers on farms. The yields, card cutoffs and civ types are Claude's judgment, inspired by Andrej Karpathy's Civilization-style map of the US, not an official classification.</p></details>
+</div>
+<footer class='site-footer'>World Economies is a living report by <a href='https://bdavey.co/'>Brett Davey</a>, built with Claude. Data from the World Bank, IMF, BLS and WITS; each chart names its source and year. <a href='https://github.com/bdavey619/world-economies'>Code and data on GitHub</a>.</footer>
+<script src='assets/lens.js'></script>
+<script src='js/play-app.js'></script>
+</body>
+</html>

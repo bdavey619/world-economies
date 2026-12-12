@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Deep dive: China · World Economies</title>
+<meta name='description' content="China up close: farms to factories, the building boom, a shrinking workforce and what could knock it over.">
+<link rel='stylesheet' href='assets/site.css'>
+<script src='https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'></script>
+<script>window.DASH_SOURCES={'jobs_mix':'data/china_jobs_mix.csv','cities':'data/china_cities.csv','growth_history':'data/china_growth_history.csv','people':'data/china_people.csv','spending':'data/china_spending.csv','catch_up':'data/china_catch_up.csv','factory_share':'data/china_factory_share.csv','risks':'data/china_risks.csv','leans_on_china':'data/china_leans_on_china.csv','customers':'data/china_customers.csv','exports':'data/china_exports.csv'};</script>
+<script src='assets/dash.js'></script>
+</head>
+<body>
+<style>
+.tw{max-width:860px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.tw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.tw-lede{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);line-height:1.6}
+.tw b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.tw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tw-k,.tw-s,.tw-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tw-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:32px;font-variant-numeric:tabular-nums;margin:4px 0}
+.tw-sec{margin:44px 0 0}
+.tw-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
+.tw-sec h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:18px 0 8px}
+.tw-sec p{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);line-height:1.6}
+.tw .tw-note{font-size:var(--cds-font-size-caption);margin:10px 0 8px;line-height:1.5}
+.tw-chart{position:relative;width:100%;min-height:140px}
+.tw-cap{margin-top:6px;line-height:1.5}
+.tw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-lg)}
+.tw-risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--cds-gap-md)}
+.tw svg{display:block;overflow:visible}
+.tw svg text{font-family:var(--font-anthropic-sans)}
+.tw-lab{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.tw-val{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.tw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--color-fg);white-space:nowrap;opacity:0;top:0;left:0;z-index:2}
+.tw details{margin-top:44px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.tw details a{color:inherit}
+.tw-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--cds-font-size-caption);padding:0 0 10px;margin:0 0 12px;border-bottom:1px solid var(--color-border-line)}
+.tw-nav a{color:var(--color-fg-muted);text-decoration:none}
+.tw-nav a:hover{color:var(--color-fg)}
+.tw-nav a[aria-current]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tw-nav .tw-brand{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);margin-right:6px}
+.tw-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 24px}
+.tw-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tw-frame{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 4px;letter-spacing:0.02em}
+</style>
+<div class='tw' data-read lang='en'>
+<nav class='tw-nav' id='report-nav' aria-label='World Economies report'><span class='tw-brand'>World Economies</span><a href='index.html'>Start here</a><a href='inside.html'>Inside</a><a href='trade.html'>Trade</a><a href='us.html'>Deep dive: US</a><a href='china.html' aria-current='page'>Deep dive: China</a><a href='play.html'>Play</a></nav>
+<div class='tw-key' id='type-key' aria-label='Economy types'><span>Types:</span><span><i style='background:#3E7BD6'></i>Shoppers</span><span><i style='background:#D9822B'></i>Builders</span><span><i style='background:#8E62C9'></i>Workshops</span><span><i style='background:#1F9E89'></i>Engineers</span><span><i style='background:#B8912F'></i>Resource economies</span></div>
+<div class='tw-frame'>Deep dive · Builders</div>
+<h1 class='tw-title' id='top'>Deep dive: China</h1>
+<p class='tw-lede'>China is the clearest builder economy on Earth. In one lifetime it moved hundreds of millions of people off farms and into factories and cities, and became the world's workshop. It got there by building, and building now makes up about as much of its economy as household spending does. This page asks how China makes a living, and what could knock it over.</p>
+<div class='tw-kpis' id='kpis'>
+<div class='tw-card'><div class='tw-k'>Workers on farms</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='jobs_mix' data-field='farming_pct' data-where='year=2024' data-dec='0'>—</span>%</div><div class='tw-s'>In 2024, down from <b class='dash-skeleton' data-draw='cell' data-source='jobs_mix' data-field='farming_pct' data-where='year=1991' data-dec='0'>—</b>% in 1991</div></div>
+<div class='tw-card'><div class='tw-k'>Share of world manufacturing</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='factory_share' data-field='china_pct' data-where='year=2024' data-dec='0'>—</span>%</div><div class='tw-s'>2024, up from <b class='dash-skeleton' data-draw='cell' data-source='factory_share' data-field='china_pct' data-where='year=2004' data-dec='0'>—</b>% in 2004</div></div>
+<div class='tw-card'><div class='tw-k'>People living in cities</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='cities' data-field='urban_pct' data-where='year=2024' data-dec='0'>—</span>%</div><div class='tw-s'>2024, up from <b class='dash-skeleton' data-draw='cell' data-source='cities' data-field='urban_pct' data-where='year=1978' data-dec='0'>—</b>% in 1978</div></div>
+<div class='tw-card'><div class='tw-k'>Births per woman</div><div class='tw-v'><span class='dash-skeleton' data-draw='cell' data-source='people' data-field='births_per_woman' data-where='year=2024' data-dec='1'>—</span></div><div class='tw-s'>2024; about 2.1 keeps a population steady</div></div>
+</div>
+<section class='tw-sec' id='jobs'>
+<h2>From farms to factories to services</h2>
+<p>In 1991, <b class='dash-skeleton' data-draw='cell' data-source='jobs_mix' data-field='farming_pct' data-where='year=1991' data-dec='0'>—</b>% of Chinese workers farmed. By 2024 it was <b class='dash-skeleton' data-draw='cell' data-source='jobs_mix' data-field='farming_pct' data-where='year=2024' data-dec='0'>—</b>%. The US made the same journey, but it took most of the 20th century; China did it in about 30 years. Industry jobs grew fastest after China joined the World Trade Organization in 2001. Since about 2012, nearly all the shift has been into services: shops, delivery, health care and offices.</p>
+<div class='tw-chart dash-skeleton' id='jobs-chart' data-draw='jobs' data-source='jobs_mix' style='min-height:240px'></div>
+<div class='tw-cap'>Share of employed people by sector, 1991 to 2024. Modeled estimates from the International Labour Organization, via the World Bank. Industry includes factories, mining, construction and utilities.</div>
+</section>
+<section class='tw-sec' id='cities'>
+<h2>The biggest move to cities in history</h2>
+<p>Until 1978, fewer than one in five Chinese people lived in cities, and moving was tightly controlled. Once reforms began, people poured into cities for factory and construction work. Today <b class='dash-skeleton' data-draw='cell' data-source='cities' data-field='urban_pct' data-where='year=2024' data-dec='0'>—</b>% live in cities. Every new city dweller needed an apartment, a road and a rail line, which is a big reason China's economy became so focused on building.</p>
+<div class='tw-chart dash-skeleton' id='cities-chart' data-draw='cities' data-source='cities' style='min-height:240px'></div>
+<div class='tw-cap'>Share of the population living in urban areas, 1960 to 2024, World Bank.</div>
+</section>
+<section class='tw-sec' id='workshop'>
+<h2>The world's workshop</h2>
+<p>China makes <b class='dash-skeleton' data-draw='cell' data-source='factory_share' data-field='china_pct' data-where='year=2024' data-dec='0'>—</b>% of everything manufactured in the world, measured in dollars. In 2004 it made <b class='dash-skeleton' data-draw='cell' data-source='factory_share' data-field='china_pct' data-where='year=2004' data-dec='0'>—</b>%, well behind the US at <b class='dash-skeleton' data-draw='cell' data-source='factory_share' data-field='us_pct' data-where='year=2004' data-dec='0'>—</b>%. It passed the US around 2010. Its top exports are no longer toys and T-shirts but phones, chips and batteries.</p>
+<div class='tw-chart dash-skeleton' id='factory-chart' data-draw='factory' data-source='factory_share' style='min-height:240px'></div>
+<div class='tw-cap'>Manufacturing value added as a share of the world total, in current US dollars, World Bank. US figures stop in 2021, the latest year reported.</div>
+<div class='tw-two'>
+<div><h3 id='products-h'>What it sells</h3><div class='tw-chart dash-skeleton' id='products-chart' data-draw='products' data-source='exports' style='min-height:140px'></div></div>
+<div><h3 id='customers-h'>Who buys it</h3><div class='tw-chart dash-skeleton' id='customers-chart' data-draw='customers' data-source='customers' style='min-height:140px'></div></div>
+</div>
+<div class='tw-cap'>Top 5 goods exports and top 5 customers, 2023, WITS. Customer bars show the share of China's goods exports. Much of what goes to Hong Kong is shipped on to other countries. Customer bars are colored by economy type.</div>
+</section>
+<section class='tw-sec' id='building'>
+<h2>Built on building</h2>
+<p>Most rich economies run on shoppers. China runs on investment: factories, apartments, roads, rail and power plants. Investment rose to <b class='dash-skeleton' data-draw='cell' data-source='spending' data-field='investment_pct' data-where='year=2010' data-dec='0'>—</b>% of GDP in 2010, after a huge stimulus during the global financial crisis, while household spending fell to <b class='dash-skeleton' data-draw='cell' data-source='spending' data-field='households_pct' data-where='year=2010' data-dec='0'>—</b>%. Today households spend <b class='dash-skeleton' data-draw='cell' data-source='spending' data-field='households_pct' data-where='year=2024' data-dec='0'>—</b>% of GDP and investment is <b class='dash-skeleton' data-draw='cell' data-source='spending' data-field='investment_pct' data-where='year=2024' data-dec='0'>—</b>%. Building at that pace can't last forever: once a country has enough apartments and roads, new ones earn less and often leave behind debt. China's leaders say they want consumers to carry more of the economy, but the shift has been slow.</p>
+<div class='tw-chart dash-skeleton' id='spending-chart' data-draw='spending' data-source='spending' style='min-height:240px'></div>
+<div class='tw-cap'>Household spending and gross capital formation (investment) as shares of GDP, 1980 to 2024, World Bank. Government spending and net exports make up the rest.</div>
+</section>
+<section class='tw-sec' id='growth'>
+<h2>Sixty years of growth, and a slowdown</h2>
+<p>China's economy has swung from disaster to boom. A famine after the Great Leap Forward shrank it by <b class='dash-skeleton' data-draw='cell' data-source='growth_history' data-field='growth_pct' data-where='year=1961' data-dec='0'>—</b>% in 1961. After market reforms began in 1978, it averaged around 10% a year for three decades, peaking at <b class='dash-skeleton' data-draw='cell' data-source='growth_history' data-field='growth_pct' data-where='year=2007' data-dec='0'>—</b>% in 2007. Growth has since halved, to <b class='dash-skeleton' data-draw='cell' data-source='growth_history' data-field='growth_pct' data-where='year=2025' data-dec='0'>—</b>% in 2025, as the workforce stopped growing and the building boom ran out of room.</p>
+<div class='tw-chart dash-skeleton' id='growth-chart' data-draw='growth' data-source='growth_history' style='min-height:260px'></div>
+<div class='tw-cap'>Yearly real GDP growth, 1961 to 2025, World Bank. Point at a bar for the year and what happened. Official Chinese growth figures are widely believed to be smoothed, so treat single years with some caution. 2025 is an early estimate.</div>
+<h3 id='eras-h'>Average growth by era</h3>
+<div class='tw-chart dash-skeleton' id='eras-chart' data-draw='eras' data-source='eras' style='min-height:168px'></div>
+</section>
+<section class='tw-sec' id='catchup'>
+<h2>Catching up, but still far behind</h2>
+<p>In 1980 the average Chinese person produced less than 2% of what the average American did. By 2024 it was <b class='dash-skeleton' data-draw='cell' data-source='catch_up' data-field='china_pct_of_us' data-where='year=2024' data-dec='0'>—</b>%: $<b class='dash-skeleton' data-draw='cell' data-source='catch_up' data-field='china_usd' data-where='year=2024' data-fmt='comma'>—</b> of GDP per person against $<b class='dash-skeleton' data-draw='cell' data-source='catch_up' data-field='us_usd' data-where='year=2024' data-fmt='comma'>—</b> in the US. China has the second-biggest economy in the world because it has four times as many people, not because each person is rich. That gap is also its opportunity: there's still a lot of room to grow if the economy can keep getting more productive.</p>
+<div class='tw-chart dash-skeleton' id='catchup-chart' data-draw='catchup' data-source='catch_up' style='min-height:240px'></div>
+<div class='tw-cap'>China's GDP per person as a share of the US level, in current US dollars, 1980 to 2024, World Bank. Adjusting for lower prices in China would roughly double the share.</div>
+</section>
+<section class='tw-sec' id='people'>
+<h2>Fewer workers ahead</h2>
+<p>China's working-age population peaked at <b class='dash-skeleton' data-draw='cell' data-source='workforce_peak' data-field='peak_m' data-row='0' data-dec='0'>—</b> million in <b class='dash-skeleton' data-draw='cell' data-source='workforce_peak' data-field='peak_year' data-row='0'>—</b> and has fallen by about <b class='dash-skeleton' data-draw='cell' data-source='workforce_peak' data-field='drop_m' data-row='0' data-dec='0'>—</b> million since. The bigger drop is still coming: women now have about <b class='dash-skeleton' data-draw='cell' data-source='people' data-field='births_per_woman' data-where='year=2024' data-dec='1'>—</b> child each, half of what keeps a population steady. The one-child policy, which ran from 1980 to 2015, sped this up, but births kept falling after it ended. Fewer young workers means slower growth and more retirees for each worker to support.</p>
+<div class='tw-two'>
+<div><h3 id='workers-h'>People aged 15 to 64, millions</h3><div class='tw-chart dash-skeleton' id='workers-chart' data-draw='workers' data-source='people' style='min-height:220px'></div></div>
+<div><h3 id='births-h'>Births per woman</h3><div class='tw-chart dash-skeleton' id='births-chart' data-draw='births' data-source='people' style='min-height:220px'></div></div>
+</div>
+<div class='tw-cap'>Population aged 15 to 64 and total fertility rate, 1960 to 2024, World Bank.</div>
+</section>
+<section class='tw-sec' id='risks'>
+<h2>What could knock it over</h2>
+<p>Four pressures stand out in the latest figures. They're linked: the property slump hits jobs and household wealth, which makes people save more and spend less, which leaves China leaning harder on exports just as its biggest customer raises tariffs.</p>
+<div class='tw-risks dash-skeleton' id='risks-grid' data-draw='risks' data-source='risks' style='min-height:200px'></div>
+<div class='tw-cap'>Latest official figures. China's statistics bureau stopped publishing youth unemployment in mid-2023 after it hit a record, then resumed with a new method that leaves out students.</div>
+</section>
+<section class='tw-sec' id='leans'>
+<h2>Who gets hurt if China slows</h2>
+<p>China's slowdown doesn't stay in China. Brazil sends <b class='dash-skeleton' data-draw='cell' data-source='leans_on_china' data-field='share_pct' data-where='country=Brazil' data-dec='0'>—</b>% of its exports there, mostly soybeans, iron ore and oil. For South Korea, Japan and Vietnam, China is a top customer for parts and machinery. Brazil and the engineer economies of East Asia are the most exposed; the shopper economies much less so.</p>
+<div class='tw-chart dash-skeleton' id='leans-chart' data-draw='leans' data-source='leans_on_china' style='min-height:196px'></div>
+<div class='tw-cap'>Share of each country's goods exports that go to China, 2023, WITS. Shown where China is a top 5 customer and buys at least 5% of exports. Bars are colored by economy type. See <a href='trade.html' style='color:inherit'>Trade</a> for every country.</div>
+</section>
+<details><summary>Definitions and sources</summary><p>Jobs by sector are modeled ILO estimates; urban share, growth, GDP per person, spending shares, manufacturing value added, working-age population and births per woman are from the World Bank's World Development Indicators. Exports and customers are 2023 goods trade from the World Bank's WITS database. Property investment, youth unemployment and births in 2025 are from China's National Bureau of Statistics, as reported by Reuters, the South China Morning Post and Caixin. The 'builder' label and the risks chosen are Claude's judgment, not an official classification.</p><p><a href='https://data.worldbank.org/country/china'>World Bank: China</a> · <a href='https://wits.worldbank.org/CountryProfile/en/Country/CHN/Year/LTST/Summary'>WITS: China trade summary</a> · <a href='https://www.stats.gov.cn/english/'>National Bureau of Statistics of China</a></p></details>
+</div>
+<footer class='site-footer'>World Economies is a living report by <a href='https://bdavey.co/'>Brett Davey</a>, built with Claude. Data from the World Bank, IMF, BLS and WITS; each chart names its source and year. <a href='https://github.com/bdavey619/world-economies'>Code and data on GitHub</a>.</footer>
+<script src='assets/lens.js'></script>
+<script src='js/china-app.js'></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+occupation,collar,jobs_m,median_wage,growth_pct
+Management,White collar,13.68,126520,6.2
+Business and financial operations,White collar,11.37,82660,5.5
+Computer and mathematical,White collar,5.49,109280,7.3
+Architecture and engineering,White collar,2.69,99520,6.8
+"Life, physical and social science",White collar,1.63,82530,7.5
+Community and social service,White collar,3.27,58300,7.4
+Legal,White collar,1.45,102500,2.9
+Education and library,White collar,9.91,60570,1.4
+"Arts, design, media and sports",White collar,2.99,62750,1.5
+Healthcare practitioners,White collar,10.23,86530,8.0
+Healthcare support,Service,8.42,38340,13.3
+Protective service,Service,3.87,50080,1.1
+Food preparation and serving,Service,13.83,35050,4.4
+Building cleaning and grounds,Service,5.70,37680,2.6
+Personal care and service,Service,4.49,36410,4.4
+Sales,White collar,14.53,38530,-1.4
+Office and administrative support,White collar,18.79,47450,-4.0
+"Farming, fishing and forestry",Blue collar,1.04,36630,-1.5
+Construction and extraction,Blue collar,7.49,59540,5.1
+"Installation, maintenance and repair",Blue collar,6.49,59620,5.4
+Production,Blue collar,8.78,46990,-0.4
+Transportation and material moving,Blue collar,14.14,44350,4.3

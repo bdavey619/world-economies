@@ -1,0 +1,61 @@
+country,rank,product,hs_code,value_b
+United States,1,Crude oil,270900,117.16
+United States,2,Refined oil products,271000,112.88
+United States,3,Computer chips,854211,42.68
+United States,4,Vaccines and blood products,300290,37.91
+United States,5,Phones and transmitters,852520,35.56
+China,1,Phones and transmitters,852520,223.56
+China,2,Computer chips,854211,135.95
+China,3,Computer storage drives,847193,99.14
+China,4,Batteries,850780,65.41
+China,5,Computer parts,847330,64.32
+Germany,1,Cars (electric and other),870390,76.37
+Germany,2,Medicines,300490,56.85
+Germany,3,Gasoline cars,870323,48.78
+Germany,4,Vaccines and blood products,300290,42.67
+Germany,5,Large aircraft,880240,25.32
+Japan,1,Cars (electric and other),870390,39.45
+Japan,2,Gasoline cars,870323,38.58
+Japan,3,Computer chips,854211,28.50
+Japan,4,Industrial machines,847989,25.98
+Japan,5,Large gasoline cars,870324,18.79
+India,1,Refined oil products,271000,84.96
+India,2,Diamonds,710239,17.34
+India,3,Medicines,300490,16.24
+India,4,Phones and transmitters,852520,15.24
+India,5,Jewelry,711319,11.04
+Mexico,1,Gasoline cars,870323,29.80
+Mexico,2,Crude oil,270900,27.58
+Mexico,3,Pickup trucks,870431,25.35
+Mexico,4,Computers,847191,20.12
+Mexico,5,Phones and transmitters,852520,12.63
+Brazil,1,Soybeans,120100,53.24
+Brazil,2,Crude oil,270900,42.61
+Brazil,3,Iron ore,260111,27.30
+Brazil,4,Corn,100590,13.47
+Brazil,5,Raw cane sugar,170111,13.35
+United Kingdom,1,Gold,710813,65.18
+United Kingdom,2,Crude oil,270900,21.10
+United Kingdom,3,Jet engines,841112,20.69
+United Kingdom,4,Cars (electric and other),870390,19.38
+United Kingdom,5,Medicines,300490,16.09
+South Korea,1,Computer chips,854211,85.81
+South Korea,2,Refined oil products,271000,50.89
+South Korea,3,Cars (electric and other),870390,24.21
+South Korea,4,Phones and transmitters,852520,21.18
+South Korea,5,Gasoline cars,870323,19.28
+Vietnam,1,Phones and transmitters,852520,63.43
+Vietnam,2,Computer parts,847330,14.72
+Vietnam,3,Computer chips,854211,11.93
+Vietnam,4,Solar cells,854140,8.53
+Vietnam,5,Computer storage drives,847193,7.11
+Saudi Arabia,1,Crude oil,270900,175.99
+Saudi Arabia,2,Refined oil products,271000,60.96
+Saudi Arabia,3,Propane,271112,9.51
+Saudi Arabia,4,Plastics (polypropylene),390210,4.81
+Saudi Arabia,5,Plastics (polyethylene),390110,4.21
+Nigeria,1,Crude oil,270900,52.52
+Nigeria,2,Liquefied natural gas,271111,5.97
+Nigeria,3,Urea fertilizer,310210,1.07
+Nigeria,4,Cocoa beans,180100,0.67
+Nigeria,5,Petroleum gases,271129,0.65
