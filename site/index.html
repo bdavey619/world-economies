@@ -94,6 +94,10 @@
 .tw .tw-type .tw-tcountries{color:#fff;font-size:13px;font-weight:600;letter-spacing:0.03em;margin:0}
 .tw .tw-type .tw-watch{color:rgba(255,255,255,0.82);font-size:13px;border-top:1px solid rgba(255,255,255,0.25);padding-top:10px;margin-top:auto}
 .tw .tw-type .tw-wl{color:#fff}
+.tw .tw-type .tw-watch{display:none}
+.tw details{margin-top:28px}
+.tw details+details{margin-top:12px}
+.tw details .tw-log{margin-top:10px}
 #question{background:var(--color-panel);border-radius:20px;padding:40px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:44px;align-items:start}
 #question>*{grid-column:1}
 #question>.tw-badge{background:none;border:none;padding:0;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-bad);margin:0 0 14px}
@@ -130,7 +134,10 @@
 .hero{padding:26px 16px 52px}.hero h1{font-size:38px}.hero-lede{font-size:17px}
 .tiles{gap:5px}.tile{padding:5px;border-radius:7px}.tile-code{font-size:13px}.tile-gdp{font-size:9.5px}
 .tw-sec{margin-top:56px}.tw-sec h2,.band h2{font-size:30px}#question>h2{font-size:31px}
-.band{padding:44px 16px;margin-top:60px}.stat-v{font-size:46px}
+.band{padding:44px 16px;margin-top:60px}
+.tw-types{grid-template-columns:1fr 1fr;gap:10px}.tw-type{padding:14px;gap:6px;border-radius:12px}.tw-type:last-child{grid-column:1/-1}.tw .tw-type .tw-tsum{display:none}.tw .tw-type .tw-tname{font-size:17px}.tw-type .tw-ticon{width:22px;height:22px}
+.q-fig .tw-chart{min-height:200px!important}.stats{gap:24px}.stat-v{font-size:40px}
+.deck{grid-template-columns:1fr 1fr;gap:10px}.ev{min-height:0;padding:14px;gap:8px}.ev-n{font-size:21px}.stat-v{font-size:46px}
 }
 </style>
 <section class='hero' aria-labelledby='top'>
@@ -143,7 +150,7 @@
 </div>
 <div class='hero-map'>
 <nav class='tiles dash-skeleton' id='tile-map' data-draw='tilemap' data-source='personalities gdp_size' data-year='2024' aria-label='The 12 economies, placed roughly by geography and colored by type'></nav>
-<p class='hero-cap'>Placed roughly by geography and colored by type. GDP in 2024, World Bank. Tap a tile for its profile.</p>
+<p class='hero-cap'>Placed roughly by geography and colored by type. GDP in 2024, World Bank. Tap a tile to open its civ screen.</p>
 </div>
 </div>
 </section>
@@ -164,15 +171,6 @@
 </div>
 <p class='tw-k tw-also'><b>Also in the news:</b> the Strait of Hormuz closure has pushed oil prices up. That usually helps oil exporters, but Saudi Arabia ships much of its oil through the strait, and the IMF now expects its economy to shrink in 2026.</p>
 </section>
-<div class='tw-card' id='uses'>
-<div class='tw-tname'>Use it when the news hits</div>
-<ul class='tw-uses'>
-<li>New US tariffs? Check who sells the most to the US in <a href='#exposure'>who gets hurt</a>.</li>
-<li>Oil price crash? Look at the oil and gas column, and at the resource economies.</li>
-<li>China slowing down? See who sells the most to China.</li>
-<li>Wondering about one country? Open its <a href='#profile'>profile</a>.</li>
-</ul>
-</div>
 </div>
 <section class='band' id='events' aria-labelledby='events-h'>
 <div class='band-in'>
@@ -188,29 +186,6 @@
 <div class='stat' style='--tc:#A85A14'><div class='stat-v dash-skeleton' data-draw='stat' data-source='factory_share' data-field='china_pct' data-fmt='pct' data-dec='1'>—</div><div class='stat-t'>China's share of everything manufactured in the world, in dollars, in <span class='dash-skeleton' data-draw='stat' data-source='factory_share' data-field='year' data-order='year'>—</span>. World Bank.</div></div>
 <div class='stat' style='--tc:#137A6A'><div class='stat-v dash-skeleton' data-draw='stat' data-source='vitals' data-field='gov_debt_pct_gdp_2025' data-pick='max' data-fmt='pct'>—</div><div class='stat-t'><span class='dash-skeleton' data-draw='stat' data-source='vitals' data-field='country' data-pick='max' data-by='gov_debt_pct_gdp_2025'>—</span>'s government debt as a share of GDP in 2025, the highest of the 12. IMF.</div></div>
 </div>
-<p style='margin-top:36px'>The biggest moves from 2024 to 2025, the newest full year of data. Each refresh adds a line to the update log below.</p>
-<div class='tw-two'>
-<div><h3 id='growth-movers-h'>Growth</h3><ul class='tw-list dash-skeleton' data-draw='growth_movers' data-source='movers'></ul></div>
-<div><h3 id='inflation-movers-h'>Inflation</h3><ul class='tw-list dash-skeleton' data-draw='inflation_movers' data-source='movers'></ul></div>
-</div>
-<div class='tw-cap'>Real GDP growth and consumer price inflation, World Bank. 2025 figures are early estimates. US inflation for 2025 isn't reported yet.</div>
-<h3 id='log-h'>Update log</h3>
-<ul class='tw-log dash-skeleton' data-draw='changelog' data-source='changelog'></ul>
-</section>
-<section class='tw-sec' id='exposure'>
-<h2>Who gets hurt if…</h2>
-<p>Each column is a common shock. The darker the cell, the more exposed the country. Mexico is the most exposed to a US slowdown or tariffs, Brazil to a slowdown in China, and Nigeria and Saudi Arabia to an oil price crash. Vietnam's trade is worth more than its whole economy, so any trade war reaches it.</p>
-<div class='tw-scroll'><table class='tw-table' id='exposure-table' data-source='exposure' data-row-key='country'><thead><tr><th data-field='country'>Country</th><th data-field='type'>Type</th><th data-field='to_us'>Exports to the US<small>US tariffs or slowdown</small></th><th data-field='to_china'>Exports to China<small>China slowdown</small></th><th data-field='oil_gas_pct'>Oil and gas in exports<small>Oil price crash</small></th><th data-field='trade_pct_gdp'>Trade vs GDP<small>Any trade war</small></th></tr></thead><tbody data-draw='exposure'></tbody></table></div>
-<div class='tw-cap'>Shares of goods exports, 2023. '&lt;5%' means that country isn't among the top 5 customers. Oil and gas counts only products in a country's top 5 exports, so small amounts may be missed. Saudi Arabia doesn't report where most of its exports go. Trade vs GDP is exports plus imports of goods and services; Nigeria's isn't reported.</div>
-</section>
-<section class='tw-sec' id='profile'>
-<div class='tw-row'><h2>Country profile</h2><select class='dash-select' id='tw-country' aria-label='Country'><option>United States</option><option>China</option><option>Germany</option><option>Japan</option><option>India</option><option>Mexico</option><option>Brazil</option><option>United Kingdom</option><option>South Korea</option><option>Vietnam</option><option>Saudi Arabia</option><option>Nigeria</option></select></div>
-<div class='tw-card dash-skeleton' id='profile-type' data-draw='p_type' data-source='personalities types' style='min-height:90px'></div>
-<div class='tw-minis dash-skeleton' id='profile-stats' data-draw='p_stats' data-source='vitals gdp_size' style='min-height:60px'></div>
-<div class='tw-bars dash-skeleton' id='profile-bars' data-draw='p_bars' data-source='gdp_mix world_sectors'></div>
-<div class='tw-leg'><span><span class='tw-sw' data-sw='0'></span>Consumers or services</span><span><span class='tw-sw' data-sw='1'></span>Investment or industry</span><span><span class='tw-sw' data-sw='2'></span>Government or farming</span></div>
-<div class='tw-minis dash-skeleton' id='profile-trade' data-draw='p_trade' data-source='exposure partners products' style='min-height:60px'></div>
-<div class='tw-cap'>GDP, who spends and debt are from the World Bank and IMF for 2024–25; trade is 2023; GDP per person is an IMF estimate for 2026. Nigeria doesn't report who spends.</div>
 </section>
 <section class='tw-sec' id='more'>
 <h2>Go deeper</h2>
@@ -222,6 +197,7 @@
 <a href='play.html'><span class='d-n'>05</span><span><span class='d-t'>Play</span><span class='d-s'>Draw an event card to see who gets hurt, or open any country's civ screen.</span></span><span class='d-a' aria-hidden='true'>→</span></a>
 </div>
 </section>
+<details><summary>Update log</summary><ul class='tw-log dash-skeleton' data-draw='changelog' data-source='changelog'></ul></details>
 <details><summary>About this report</summary><p>The five types and each country's description are Claude's judgment, based on the figures in this report, not an official classification. Data comes from the World Bank, the IMF and the World Bank's WITS trade database. Years differ by measure because each source publishes on its own schedule; each caption names the year. Numbers are snapshots and will change when the report is refreshed.</p></details>
 </div>
 <footer class='site-footer'>World Economies is a living report by <a href='https://bdavey.co/'>Brett Davey</a>, built with Claude. Data from the World Bank, IMF, BLS and WITS; each chart names its source and year. <a href='https://github.com/bdavey619/world-economies'>Code and data on GitHub</a>.</footer>

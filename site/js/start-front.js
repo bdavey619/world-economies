@@ -13,14 +13,13 @@ dash.draw('tilemap',node=>{const ids=['personalities','gdp_size'];busy(node,ids)
   const year=+node.dataset.year||2024;
   dash.data('personalities').data.forEach(p=>{const t=TILES[p.country];if(!t)return;
     const g=dash.data('gdp_size').data.find(r=>r.country===p.country&&+r.year===year);
-    const a=el('a','tile');a.href='#profile';a.dataset.country=p.country;
+    const a=el('a','tile');a.href='play.html#civ='+encodeURIComponent(p.country);a.dataset.country=p.country;
     a.style.gridColumn=t[1];a.style.gridRow=t[2];
     const c=window.TW_LENS?window.TW_LENS.color(p.country):null;if(c)a.style.background=c;
     const gdp=g?money(+g.gdp_b):'—';
-    a.setAttribute('aria-label',p.country+', '+p.type+'. GDP '+gdp+' in '+year+'. Open its profile.');
+    a.setAttribute('aria-label',p.country+', '+p.type+'. GDP '+gdp+' in '+year+'. Open its civ screen.');
     a.title=p.country;
     a.append(el('span','tile-code',t[0]),el('span','tile-gdp',gdp));
-    a.addEventListener('click',()=>{const s=document.getElementById('tw-country');if(s){s.value=p.country;s.dispatchEvent(new Event('change'));}});
     node.appendChild(a);});
 });
 
