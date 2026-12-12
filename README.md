@@ -28,9 +28,11 @@ site/
 scripts/
   refresh.py      pulls new figures from the World Bank, IMF and BLS APIs
   check.py        checks the data and every number on the pages
+  render_check.py opens every page in a headless browser and checks it draws
 .github/workflows/
   pages.yml       publishes site/ to GitHub Pages on every push to main
   refresh.yml     monthly refresh that opens a pull request
+  check.yml       runs both checks on every pull request
 ```
 
 Each page lists its data at the top (`window.DASH_SOURCES`), and every number in a sentence is tied to a cell in a CSV, so text can't drift from the data.
@@ -52,7 +54,7 @@ You can also run it any time from the Actions tab (**Monthly data refresh → Ru
 | IMF World Economic Outlook | Government debt, current account, GDP per person | April and October |
 | WITS (World Bank) | Trade partners and top exports | Yearly; updated by hand |
 
-Updated by hand for now: trade (WITS), the US industry, occupation, state and employer tables, the monthly question on the front page, and the event cards on the Play page. The refresh summary says when a new year is available for a column the pages show by name (for example, `gdp_2025`).
+Each month a Claude scheduled task also drafts the front page's monthly question and features a matching Play card, following `CLAUDE.md`, and opens a pull request. Updated by hand for now: trade (WITS) and the US industry, occupation, state and employer tables. The refresh summary says when a new year is available for a column the pages show by name (for example, `gdp_2025`).
 
 Optional: add a free [BLS API key](https://data.bls.gov/registrationEngine/) as a repository secret named `BLS_API_KEY` for higher rate limits.
 
