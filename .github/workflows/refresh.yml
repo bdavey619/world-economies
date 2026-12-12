@@ -1,8 +1,9 @@
 name: Monthly data refresh
 
-# Runs on the 12th of each month, after the US jobs report (usually the first Friday)
-# and in time to catch World Bank and IMF updates. Opens a pull request; nothing
-# goes live until it is merged.
+# Runs on the 12th of each month, after the US jobs report (usually the first Friday).
+# If every check passes and nothing moved suspiciously, the new data is committed to
+# main and published. If a check fails or a value moved more than 25%, it opens a
+# pull request for a person to review instead.
 on:
   schedule:
     - cron: '17 15 12 * *'
@@ -11,10 +12,18 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,18 +33,74 @@ jobs:
         env:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
         run: python scripts/refresh.py
-      - name: Check data and pages
+      - name: Check data and numbers on the pages
         id: check
         run: |
-          python scripts/check.py --report check-report.md || echo "failed=true" >> "$GITHUB_OUTPUT"
+          set +e
+          python scripts/check.py --strict --report check-report.md
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
           cat refresh-summary.md check-report.md > pr-body.md
-      - name: Open pull request
+      - name: Install a headless browser
+        if: steps.check.outputs.code == '0'
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Open every page and make sure it draws
+        id: render
+        if: steps.check.outputs.code == '0'
+        run: |
+          set +e
+          python scripts/render_check.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Publish straight to main when everything is clean
+        id: publish
+        if: steps.check.outputs.code == '0' && steps.render.outputs.code == '0'
+        run: |
+          if git diff --quiet -- site/data; then
+            echo "No data changed."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/*.csv
+          git commit -F refresh-summary.md
+          git push origin HEAD:main
+          echo "published=true" >> "$GITHUB_OUTPUT"
+      - name: Otherwise open a pull request for review
+        if: steps.check.outputs.code != '0' || steps.render.outputs.code != '0'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: data-refresh
           delete-branch: true
           commit-message: 'Data refresh ${{ github.run_id }}'
-          title: ${{ steps.check.outputs.failed == 'true' && 'Data refresh (checks failed, needs a look)' || 'Monthly data refresh' }}
+          title: "${{ steps.check.outputs.code == '1' && 'Data refresh - checks failed, needs a look' || 'Data refresh - review needed' }}"
           body-path: pr-body.md
           add-paths: site/data/*.csv
           labels: data-refresh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: render-check/
+          if-no-files-found: ignore
+
+  # A push made by this workflow doesn't start other workflows, so deploy here.
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
