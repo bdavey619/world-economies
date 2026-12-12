@@ -40,8 +40,34 @@
     const fn = draws[name];
     if (!fn) return;
     document.querySelectorAll('[data-draw="' + name + '"]').forEach(el => {
-      try { fn(el); } catch (e) { console.error('draw ' + name, e); }
+      try { fn(el); fit(el); } catch (e) { console.error('draw ' + name, e); }
     });
+  }
+
+  // On narrow screens a label can run past the chart's edge. Shrink that chart just enough to fit.
+  function fit(el) {
+    el.querySelectorAll('svg[width]').forEach(svg => {
+      if (svg.closest('svg') !== svg || svg.hasAttribute('viewBox')) return;
+      const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+      if (!W || !H) return;
+      let bb;
+      try { bb = svg.getBBox(); } catch (e) { return; }
+      const x0 = Math.min(0, bb.x), x1 = Math.max(W, bb.x + bb.width);
+      if (x0 > -1 && x1 < W + 1) return;
+      const k = W / (x1 - x0);
+      svg.setAttribute('viewBox', x0 + ' 0 ' + (x1 - x0) + ' ' + H);
+      svg.setAttribute('height', Math.round(H * k));
+    });
+  }
+
+  function notice() {
+    if (document.getElementById('dash-notice')) return;
+    const n = document.createElement('p');
+    n.id = 'dash-notice';
+    n.setAttribute('role', 'status');
+    n.textContent = "The charts and numbers didn't load. Check your connection and refresh the page.";
+    n.style.cssText = 'margin:0;padding:12px 20px;background:#B4321F;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center';
+    document.body.insertBefore(n, document.body.firstChild);
   }
 
   function renderAll() { Object.keys(draws).forEach(render); }
@@ -62,6 +88,12 @@
 
   function load() {
     const ids = Object.keys(sources);
+    if (typeof d3 === 'undefined') {
+      console.error('d3 did not load');
+      ids.forEach(id => { store[id] = { status: 'error', data: [], message: 'd3 did not load' }; });
+      ready = true; renderAll(); notice();
+      return;
+    }
     ids.forEach(id => { store[id] = { status: 'loading', data: [] }; });
     Promise.all(ids.map(id =>
       d3.csv(sources[id]).then(rows => {
@@ -72,6 +104,7 @@
       })
     )).then(() => {
       ready = true;
+      if (ids.some(id => store[id].status === 'error')) notice();
       for (const k in calcCache) delete calcCache[k];
       renderAll();
       document.dispatchEvent(new Event('dash:data'));
