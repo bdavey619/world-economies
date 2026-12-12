@@ -11,6 +11,7 @@
 <script src='assets/dash.js'></script>
 </head>
 <body>
+<header class='site-mast'><div class='mast-in'><a class='mast-brand' href='index.html'><svg width='26' height='26' viewBox='0 0 26 26' aria-hidden='true'><rect width='12' height='12' rx='2' fill='#2F6BC0'/><rect x='14' width='12' height='12' rx='2' fill='#A85A14'/><rect y='14' width='12' height='12' rx='2' fill='#137A6A'/><rect x='14' y='14' width='12' height='12' rx='2' fill='#7A4FB8'/></svg><span>World Economies</span></a><nav class='mast-nav' id='report-nav' aria-label='World Economies report'><a href='index.html'>Start here</a><a href='inside.html' aria-current='page'>Inside</a><a href='trade.html'>Trade</a><a href='us.html'>The US</a><a href='china.html'>China</a><a href='play.html' class='mast-play'>Play</a></nav></div></header>
 <style>
 .tw{max-width:860px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
 .tw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
@@ -44,18 +45,9 @@
 .tw details{margin-top:40px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
 .tw details a{color:inherit}
 .tw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
-.tw-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--cds-font-size-caption);padding:0 0 10px;margin:0 0 12px;border-bottom:1px solid var(--color-border-line)}
-.tw-nav a{color:var(--color-fg-muted);text-decoration:none}
-.tw-nav a:hover{color:var(--color-fg)}
-.tw-nav a[aria-current]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
-.tw-nav .tw-brand{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);margin-right:6px}
-.tw-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 24px}
-.tw-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
-.tw-frame{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 4px;letter-spacing:0.02em}
 </style>
 <div class='tw' data-read lang='en'>
-<nav class='tw-nav' id='report-nav' aria-label='World Economies report'><span class='tw-brand'>World Economies</span><a href='index.html'>Start here</a><a href='inside.html' aria-current='page'>Inside</a><a href='trade.html'>Trade</a><a href='us.html'>Deep dive: US</a><a href='china.html'>Deep dive: China</a><a href='play.html'>Play</a></nav>
-<div class='tw-key' id='type-key' aria-label='Economy types'><span>Types:</span><span><i style='background:#3E7BD6'></i>Shoppers</span><span><i style='background:#D9822B'></i>Builders</span><span><i style='background:#8E62C9'></i>Workshops</span><span><i style='background:#1F9E89'></i>Engineers</span><span><i style='background:#B8912F'></i>Resource economies</span></div>
+<div class='tw-key' id='type-key' aria-label='Economy types'><span>Types:</span><span><i style='background:#2F6BC0'></i>Shoppers</span><span><i style='background:#A85A14'></i>Builders</span><span><i style='background:#7A4FB8'></i>Workshops</span><span><i style='background:#137A6A'></i>Engineers</span><span><i style='background:#8A6A12'></i>Resource economies</span></div>
 <div class='tw-frame'>Part 1 · What drives each economy, and how healthy is it?</div>
 <h1 class='tw-title' id='top'>Inside 12 economies</h1>
 <p class='tw-lede'>Every economy runs on a different engine. In the US, consumers drive <b class='dash-skeleton' data-draw='cell' data-source='mix_latest' data-field='consumers' data-where='country=United States' data-dec='1'>—</b>% of GDP. In China, building and investing make up <b class='dash-skeleton' data-draw='cell' data-source='mix_latest' data-field='investment' data-where='country=China' data-dec='1'>—</b>%. That engine also explains the biggest shift in economic weight of the past generation: China went from <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_1990' data-where='country=China' data-dec='1'>—</b>% of the world economy in 1990 to <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_2024' data-where='country=China' data-dec='1'>—</b>% in 2024, while Japan fell from <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_1990' data-where='country=Japan' data-dec='1'>—</b>% to <b class='dash-skeleton' data-draw='cell' data-source='world_share' data-field='share_2024' data-where='country=Japan' data-dec='1'>—</b>%.</p>

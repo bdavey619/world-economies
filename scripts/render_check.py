@@ -51,7 +51,7 @@ async def run(port):
                 await page.wait_for_timeout(2000)
                 info = await page.evaluate("""() => ({
                     loading: [...document.querySelectorAll('.dash-skeleton')].map(e => e.id || e.dataset.draw || e.tagName),
-                    blank: [...document.querySelectorAll('[data-draw=cell],[data-draw=qcell]')].filter(e => e.textContent === '—').map(e => (e.dataset.source || '') + '.' + (e.dataset.field || '') + ' ' + (e.dataset.where || e.dataset.row || '')),
+                    blank: [...document.querySelectorAll('[data-draw=cell],[data-draw=qcell],[data-draw=stat]')].filter(e => e.textContent === '—').map(e => (e.dataset.source || '') + '.' + (e.dataset.field || '') + ' ' + (e.dataset.where || e.dataset.row || '')),
                     emptyCharts: [...document.querySelectorAll('[data-draw]')].filter(e => e.classList.contains('tw-chart') || e.classList.contains('uj-chart')).filter(e => !e.querySelector('svg')).map(e => e.id || e.dataset.draw)
                 })""")
                 problems = errs + ['still loading: %s' % ', '.join(info['loading'])] * bool(info['loading']) \

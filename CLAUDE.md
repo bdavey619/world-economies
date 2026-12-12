@@ -40,6 +40,7 @@ Run once a month, after the data refresh on the 12th. The goal: one timely quest
   ```
 
   `data-highlight` colors matching rows red and the rest grey; update the legend above the chart to match (`data-qsw='c'` is red, `'m'` grey). If no existing dataset fits, add a small CSV (`country,value,...`) with sourced figures, add it to `DASH_SOURCES`, and say its source in the caption. You can also add a `dash.calc` in `site/js/start-news.js` that works one out from existing data, as `us_sales_gdp` does.
+- Keep the legend, the chart and the caption inside `<div class='q-fig'>`: the page lays them out beside the text on wide screens.
 - The caption: what the figures are, their year and source, and any caveat.
 - The "Also in the news" line: one or two sentences on the second-biggest story, or remove it.
 - Leave the "Use it when the news hits" box alone unless it no longer fits.

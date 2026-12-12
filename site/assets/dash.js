@@ -47,7 +47,7 @@
   function renderAll() { Object.keys(draws).forEach(render); }
 
   const dash = {
-    colors: ['#4269D0', '#EFB118', '#3CA951', '#FF725C', '#6CC5B0', '#A463F2', '#FF8AB7', '#9C6B4E'],
+    colors: ['#24476F', '#C9962E', '#5E8C61', '#C2543F', '#7FA7C7', '#9C7FB8', '#D98FA8', '#8C6E54'],
     data,
     calc(id, spec) { calcs[id] = spec; },
     draw(name, fn) {
