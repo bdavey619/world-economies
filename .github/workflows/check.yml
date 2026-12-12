@@ -3,6 +3,7 @@ name: Check pull request
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled]
 
 permissions:
   contents: read
@@ -31,3 +32,41 @@ jobs:
         with:
           name: screenshots
           path: render-check/
+
+  # The monthly editorial task labels its pull request "automerge" when it is
+  # confident in every fact and source. Once the checks above pass, merge it and
+  # publish. Pull requests without the label wait for a person.
+  automerge:
+    needs: check
+    if: startsWith(github.head_ref, 'editorial-') && contains(github.event.pull_request.labels.*.name, 'automerge')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --merge --delete-branch
+
+  # A merge made by this workflow doesn't start other workflows, so publish here.
+  deploy:
+    needs: automerge
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

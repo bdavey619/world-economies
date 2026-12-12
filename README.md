@@ -32,7 +32,8 @@ scripts/
 .github/workflows/
   pages.yml       publishes site/ to GitHub Pages on every push to main
   refresh.yml     monthly refresh that opens a pull request
-  check.yml       runs both checks on every pull request
+  check.yml       runs both checks on every pull request; merges and publishes
+                  editorial pull requests labeled automerge once they pass
 ```
 
 Each page lists its data at the top (`window.DASH_SOURCES`), and every number in a sentence is tied to a cell in a CSV, so text can't drift from the data.
@@ -55,7 +56,7 @@ You can also run it any time from the Actions tab (**Monthly data refresh → Ru
 | IMF World Economic Outlook | Government debt, current account, GDP per person | April and October |
 | WITS (World Bank) | Trade partners and top exports | Yearly; updated by hand |
 
-Each month a Claude scheduled task also drafts the front page's monthly question and features a matching Play card, following `CLAUDE.md`. It merges its own pull request once all checks pass, and leaves it open for review when something is uncertain. Updated by hand for now: trade (WITS) and the US industry, occupation, state and employer tables. The refresh summary says when a new year is available for a column the pages show by name (for example, `gdp_2025`).
+Each month a Claude scheduled task also drafts the front page's monthly question and features a matching Play card, following `CLAUDE.md`. When it is confident, it labels its pull request `automerge`, and the repo merges and publishes it once all checks pass; otherwise the pull request waits for review. Updated by hand for now: trade (WITS) and the US industry, occupation, state and employer tables. The refresh summary says when a new year is available for a column the pages show by name (for example, `gdp_2025`).
 
 Optional: add a free [BLS API key](https://data.bls.gov/registrationEngine/) as a repository secret named `BLS_API_KEY` for higher rate limits.
 
