@@ -38,7 +38,8 @@ problems = []   # things a person should look at
 
 def get_json(url, data=None, tries=3):
     body = json.dumps(data).encode() if data is not None else None
-    headers = {'User-Agent': 'world-economies-refresh/1.0'}
+    headers = {'User-Agent': 'Mozilla/5.0 (compatible; world-economies-refresh; +https://github.com/bdavey619/world-economies)',
+               'Accept': 'application/json'}
     if body:
         headers['Content-Type'] = 'application/json'
     for i in range(tries):
@@ -128,8 +129,12 @@ def refresh_panel(name, indicator, valcol, dec, start, append=False, isos=None):
         for y, cs in sorted(newest.items()):
             verb = 'Added' if append else 'Available but not added'
             log.append('- %s: %s %d for %s (%s).' % (name, verb, y, '1 country' if len(cs) == 1 else '%d countries' % len(cs), ', '.join(sorted(cs))))
-    if append:
-        rows.sort(key=lambda r: (r['country'], int(r['year'])))
+    if append and newest:
+        order = []
+        for r in rows:  # keep the file's country order; put each country's years in order
+            if r['country'] not in order:
+                order.append(r['country'])
+        rows.sort(key=lambda r: (order.index(r['country']), int(r['year'])))
     write_csv(name, rows, fields)
 
 
@@ -202,7 +207,7 @@ def refresh_china():
     def series(ind, start):
         return {y: v for (_, y), v in wb(ind, isos, start, end).items()}
 
-    def update(name, cols, start):
+    def update(name, cols, start, need=None):
         rows, fields = read_csv(name)
         by = {int(r['year']): r for r in rows}
         got = {col: f() for col, f in cols.items()}
@@ -212,9 +217,8 @@ def refresh_china():
                 continue
             r = by.get(y)
             if r is None:
-                first = next(iter(got))
-                if y not in got[first]:
-                    continue  # add a year once the main column has it
+                if not all(y in got[c] for c in (need or got)):
+                    continue  # add a year only once every needed column has it
                 r = {f: '' for f in fields}
                 r['year'] = str(y)
                 rows.append(r)
@@ -262,7 +266,7 @@ def refresh_china():
     update('china_factory_share.csv', {
         'china_pct': lambda: {y: fmt(100 * v / world[y], 1) for (i, y), v in mf.items() if i == 'CHN' and y in world},
         'us_pct': lambda: {y: fmt(100 * v / world[y], 1) for (i, y), v in mf.items() if i == 'USA' and y in world},
-    }, 2004)
+    }, 2004, need=['china_pct'])  # US figures stop in 2021
 
 
 # ---------------------------------------------------------------- IMF
@@ -394,10 +398,11 @@ def main():
             parts.append('US jobs data through %s' % month)
         if any(k.startswith('china_') for k in changes):
             parts.append('the China deep dive charts')
-        other = [k for k in changes if not k.startswith('china_') and k not in ('latest.csv', 'monthly.csv')]
+        NAMES = {'growth.csv': 'growth', 'inflation.csv': 'inflation', 'gdp_size.csv': 'GDP',
+                 'gdp_mix.csv': 'GDP mix', 'world_sectors.csv': 'jobs by sector', 'vitals.csv': 'vital signs'}
+        other = [NAMES.get(k, k.replace('.csv', '')) for k in NAMES if k in changes]
         if other:
-            parts.append('World Bank and IMF figures for growth, inflation, GDP and vital signs' if len(other) > 1
-                         else 'World Bank and IMF figures in %s' % other[0].replace('.csv', '').replace('_', ' '))
+            parts.append('figures for ' + (', '.join(other[:-1]) + ' and ' + other[-1] if len(other) > 1 else other[0]))
         rows, fields = read_csv('changelog.csv')
         rows.append({'date': today, 'summary': 'Automatic refresh: updated %s.' % (', '.join(parts[:-1]) + (' and ' if len(parts) > 1 else '') + parts[-1])})
         write_csv('changelog.csv', rows, fields)
