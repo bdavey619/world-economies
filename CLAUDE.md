@@ -43,7 +43,6 @@ Run once a month, after the data refresh on the 12th. The goal: one timely quest
 - Keep the legend, the chart and the caption inside `<div class='q-fig'>`: the page lays them out beside the text on wide screens.
 - The caption: what the figures are, their year and source, and any caveat.
 - The "Also in the news" line: one or two sentences on the second-biggest story, or remove it.
-- Leave the "Use it when the news hits" box alone unless it no longer fits.
 
 ### 3. Feature an event card (Play page)
 

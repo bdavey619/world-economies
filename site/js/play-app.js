@@ -31,6 +31,7 @@ dash.draw('weak',node=>{node.replaceChildren();if(!busy(node,['civ','cards']))re
 function drawCiv(){['civhead','yields','penalties','weak'].forEach(n=>dash.draw(n));}
 let picked=false;
 const fromLink=decodeURIComponent(location.hash.slice(1));if(CARDS.some(k=>k.id===fromLink)){U.card=fromLink;picked=true;}
+const civLink=fromLink.startsWith('civ=')?fromLink.slice(4):null;if(civLink&&[...document.querySelectorAll('#tw-civ option')].some(o=>o.value===civLink)){U.c=civLink;let jumped=false;dash.onData(()=>{if(jumped||dash.data('civ').status!=='ok')return;jumped=true;setTimeout(()=>{const c=document.getElementById('civ');if(c)c.scrollIntoView();},50);});}
 function markDeck(){const f=featured();document.querySelectorAll('[data-card]').forEach(b=>{b.classList.toggle('on',b.dataset.card===U.card);b.classList.toggle('news',!!f&&b.dataset.card===f.card);});}
 dash.onData(()=>{const f=featured();if(!picked&&f&&CARDS.some(k=>k.id===f.card)&&U.card!==f.card){U.card=f.card;['cardinfo','board','verdict'].forEach(n=>dash.draw(n));}markDeck();});
 document.querySelectorAll('[data-card]').forEach(b=>{b.classList.toggle('on',b.dataset.card===U.card);b.addEventListener('click',()=>{picked=true;U.card=b.dataset.card;document.querySelectorAll('[data-card]').forEach(x=>x.classList.toggle('on',x===b));['cardinfo','board','verdict'].forEach(n=>dash.draw(n));});});
