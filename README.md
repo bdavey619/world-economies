@@ -42,8 +42,9 @@ Each page lists its data at the top (`window.DASH_SOURCES`), and every number in
 On the 12th of each month, the **Monthly data refresh** workflow:
 
 1. Fetches the latest figures (`scripts/refresh.py`). It updates values in place and adds new years to time series, but never changes a file's columns, so a refresh can't break a page.
-2. Runs `scripts/check.py`, which fails on missing countries, broken numbers in the text, or values that aren't numbers, and lists every value that moved more than 25%.
-3. Opens a pull request with a summary of what changed. Merge it and the site updates.
+2. Runs `scripts/check.py`, which fails on missing countries, broken numbers in the text, or values that aren't numbers, and flags every value that moved more than 25%.
+3. Opens every page in a headless browser to make sure it still draws (`scripts/render_check.py`).
+4. If everything passes and nothing moved more than 25%, commits the new data to `main` and publishes it. Otherwise it opens a pull request explaining what needs a look.
 
 You can also run it any time from the Actions tab (**Monthly data refresh → Run workflow**).
 
@@ -54,7 +55,7 @@ You can also run it any time from the Actions tab (**Monthly data refresh → Ru
 | IMF World Economic Outlook | Government debt, current account, GDP per person | April and October |
 | WITS (World Bank) | Trade partners and top exports | Yearly; updated by hand |
 
-Each month a Claude scheduled task also drafts the front page's monthly question and features a matching Play card, following `CLAUDE.md`, and opens a pull request. Updated by hand for now: trade (WITS) and the US industry, occupation, state and employer tables. The refresh summary says when a new year is available for a column the pages show by name (for example, `gdp_2025`).
+Each month a Claude scheduled task also drafts the front page's monthly question and features a matching Play card, following `CLAUDE.md`. It merges its own pull request once all checks pass, and leaves it open for review when something is uncertain. Updated by hand for now: trade (WITS) and the US industry, occupation, state and employer tables. The refresh summary says when a new year is available for a column the pages show by name (for example, `gdp_2025`).
 
 Optional: add a free [BLS API key](https://data.bls.gov/registrationEngine/) as a repository secret named `BLS_API_KEY` for higher rate limits.
 

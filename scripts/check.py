@@ -1,6 +1,8 @@
 """Check the data and pages before anything is published.
 
-Run from the repo root:  python scripts/check.py [--report check-report.md] [--base REF]
+Run from the repo root:  python scripts/check.py [--report check-report.md] [--base REF] [--strict]
+
+Exit codes: 0 all clear, 1 errors, 2 (only with --strict) no errors but big moves to review.
 
 Hard errors (exit code 1):
 - a page asks for a data file that doesn't exist, or a column that isn't in it
@@ -183,7 +185,9 @@ def main():
     if report:
         with open(report, 'w') as f:
             f.write(text)
-    return 1 if errors else 0
+    if errors:
+        return 1
+    return 2 if ('--strict' in args and warnings) else 0
 
 
 if __name__ == '__main__':

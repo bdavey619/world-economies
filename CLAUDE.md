@@ -4,7 +4,7 @@ A living report on 12 economies, published from `site/` to https://bdavey.co/wor
 
 ## Rules that always apply
 
-- **Never push to `main`.** Work on a branch and open a pull request.
+- **Never push straight to `main`.** Work on a branch and open a pull request. The monthly editorial task may merge its own pull request once every check passes (see step 4 below); anything else waits for Brett.
 - **Every number on a page comes from `site/data/`.** A number in a sentence is an element with `data-draw='cell'` (or `qcell` on the front page), `data-source`, `data-field` and `data-where` or `data-row`. Never type a figure into prose. If a number isn't in the data yet, add it to a CSV first, with its source and year in the caption.
 - **Don't change the columns of an existing CSV**; the monthly refresh and the pages depend on them. New data goes in a new file, listed in that page's `window.DASH_SOURCES`.
 - **Plain words for a general reader.** Short sentences, no jargon, sentence case. Say what a number means ("so any trade war reaches it"), not just what it is. Name the year of every figure in a caption.
@@ -54,5 +54,6 @@ Run once a month, after the data refresh on the 12th. The goal: one timely quest
 
 - Add a row to `site/data/changelog.csv`: today's date and "New monthly question: <the question>".
 - Run both checks.
-- Open the pull request. In its description: the question and the answer in two sentences, why you chose this story over the runners-up, every source you used (with links), what files changed, and anything you weren't sure about. Ask Brett to look at the screenshots the check workflow uploads.
-- Don't merge it.
+- Open the pull request. In its description: the question and the answer in two sentences, why you chose this story over the runners-up, every source you used (with links), what files changed, and anything you weren't sure about.
+- Wait for the **Check pull request** workflow on it to finish. If it passes, and you are confident in every fact and source, merge it (merge commit) and confirm the **Publish site** run that follows succeeds.
+- Leave it open for Brett instead, and say why in the pull request, if: a check fails and you can't fix it; a key fact is confirmed by only one source; the story is politically sensitive in a way that needs a human call; or you changed anything outside the question section, `play_news.csv`, a new question CSV, the `cards` list or the changelog.
